@@ -1,0 +1,252 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Plain-English question sheet (colour)</title><style>
+body{font-family:Montserrat,system-ui,Segoe UI,Arial,sans-serif;max-width:860px;margin:32px auto;padding:0 20px;color:#2b2b2b;line-height:1.55;font-size:16px}
+h1{font-size:26px;color:#2b2b2b;border-bottom:3px solid #d9a441;padding-bottom:8px}
+h2.sec{font-size:20px;color:#2b2b2b;margin-top:34px;border-left:6px solid #d9a441;padding-left:10px}
+p{margin:8px 0}
+.q{color:#1f5fa8;font-size:16.5px;margin-top:18px}
+.q strong{color:#1f5fa8}
+.limit{color:#b3261e;background:#fdecea;padding:6px 10px;border-radius:6px}
+.pointer{color:#1e7d4f;font-size:14.5px}
+.note{color:#555;font-style:italic}
+.num{color:#b26a00;font-weight:600}
+.law{color:#6a3fb5;font-weight:600}
+.model{color:#0f7b80;font-weight:600}
+hr{border:0;border-top:1px solid #ddd;margin:26px 0}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:13px;margin:10px 0 22px;padding:10px;background:#faf7f0;border-radius:8px}
+.legend span{padding:2px 8px;border-radius:4px}
+code{background:#f1f1f1;padding:1px 4px;border-radius:3px}
+</style></head>
+<body><div class="legend"><span style="color:#1f5fa8">blue = question and claim</span><span style="color:#b26a00">amber = numbers</span><span style="color:#6a3fb5">violet = law</span><span style="color:#0f7b80">teal = model and variables</span><span style="color:#b3261e">red = limit (say it first)</span><span style="color:#1e7d4f">green = where in the thesis</span></div><h1>Plain-English question sheet: why, data, laws, literature, code, audit</h1>
+<p class="note">Rule for every answer: <strong>short answer first, then the limit, then the page.</strong>
+Short sentences. Define each word the first time. No idioms.
+Same claims, same numbers, same thesis sections as the deck and the story script.</p>
+<p>Story line: <strong>"One record. Two duties. One word decides."</strong></p>
+<p>Key words, defined once:
+- <strong>Payload</strong>: the personal content of the record.
+- <strong>Accountability record</strong>: who acted, and when. This is what the audit must keep.
+- <strong>Floor</strong>: the minimum time the record must stay verifiable.
+- <strong>Erasure deadline</strong>: the latest month the <span class="model">payload</span> must be gone.
+- <strong>Ceiling</strong>: the latest month the research log may still exist.
+- <strong>Commitment</strong>: a seal that proves what the <span class="model">payload</span> was, without showing it.
+- <strong>Verifiable</strong>: the word the law never defines. The whole thesis turns on it.</p>
+<hr />
+<h2 class="sec">A. Why this topic</h2>
+<p class="q"><strong>A1. What is your thesis in one sentence?</strong>
+Three European rules can meet on one audit record and conflict. The conflict comes from how we read the word "verifiable". If we read it as "accountable", a design exists that meets all three rules.
+<em>Limit: this is shown in a model and in code, not in a live system.</em> Thesis: Ch. <span class="num">1.2</span>, Ch. <span class="num">4</span>.</p>
+<p class="q"><strong>A2. Why Design Science Research (DSR), and not a survey or a case study?</strong>
+The problem is a gap in design. Nobody has yet built a design that meets all three rules. DSR is the method for building a design and checking it. A survey asks what people think. A case study looks at one real site. Neither can show that a design is possible.
+<em>Limit: DSR gives a checked design, not a proof that it works in real hospitals.</em> Thesis: Ch. <span class="num">3.2</span>.</p>
+<p class="q"><strong>A3. Why this thesis?</strong>
+Cross-border health records are growing under the European Health Data Space (EHDS). The rules for keeping and deleting records were written separately. Nobody has checked how they fit together on the same record.
+<em>Why me: four years in cross-border logistics taught me that information must move, be kept, and be removed on time. This thesis applies that idea to audit records.</em> Thesis: Ch. <span class="num">1.4</span>.</p>
+<p class="q"><strong>A4. Why now? The main rules do not apply until <span class="num">2029</span>.</strong>
+The priority data categories must be used across the EU from March <span class="num">2029</span>. The second group follows in March <span class="num">2031</span>. The implementing acts are due <span class="num">26</span> March <span class="num">2027</span>. The rules are not yet set, so the choice of design is still open. That is the moment to test it.
+<em>Limit: Norway must still bring the EHDS into the EEA Agreement.</em> Thesis: Ch. <span class="num">1.4</span>.</p>
+<p class="q"><strong>A5. Why not the competitors? KONFIDO, ZK-EHR, blockchain, crypto-shredding?</strong>
+- KONFIDO (2019) uses special hardware, and it treats unchangeable records as a feature. It does not meet the erasure right.
+- ZK-EHR (2026) checks access without showing data. It does not cover the conflict between retention and erasure.
+- Blockchain keeps every entry forever. That is the opposite of erasure.
+- Crypto-shredding deletes a key. Industry sources say it solves the problem, but they give no formal model.</p>
+<p>Each one solves part of the problem. None gives a formal model of all three rules together.
+<em>Limit: some sources are preprints, not peer-reviewed. No claim rests on them alone.</em> Thesis: Ch. <span class="num">2.8</span>, Table <span class="num">2.1</span>.</p>
+<p class="q"><strong>A6. What is new here?</strong>
+Three things. A formal model of the three-rule conflict. A definition of "verifiable" that decides whether the conflict exists. A mechanism that meets that definition.
+<em>Not new: the cryptography itself is standard (AES-<span class="num">256</span>-GCM, commitments, <span class="model">Merkle</span> logs).</em> Thesis: Ch. <span class="num">2.8</span>, Ch. <span class="num">2.10</span>.</p>
+<hr />
+<h2 class="sec">B. What data</h2>
+<p class="q"><strong>B1. What data did you use?</strong>
+No real patient data. The main run uses <span class="num">200</span> synthetic records. Half are cross-border records (100). Half are research logs from a secure environment (100). A second check uses Synthea patient files, which are synthetic histories in standard FHIR format.
+<em>Limit: the counts come from my generator. They are not real frequencies in Norway.</em> Thesis: Ch. <span class="num">3.5</span>, Ch. <span class="num">5</span>.</p>
+<p class="q"><strong>B2. Why synthetic data?</strong>
+No real patient data was requested or obtained. Synthetic data let me test the rules without any privacy risk. The records are a test bench, not the object of study. The claims are about how audit records behave under the three rules.
+Thesis: Ch. <span class="num">3.5</span>, Ch. <span class="num">3.9</span>.</p>
+<p class="q"><strong>B3. How good is Synthea?</strong>
+Synthea's default output follows the US profile, so its patients are American. Chen et al. (2019) computed clinical quality measures over a large Synthea cohort and compared them with publicly reported state figures. That supports its use as a test bench, not as a copy of Norway.
+<em>Limit: the Norwegian profile is not the default. The realism check does not show Norwegian behaviour.</em> Thesis: Ch. <span class="num">3.5</span>.</p>
+<p class="q"><strong>B4. How were the <span class="num">200</span> records set up?</strong>
+Cross-border records: a ten-year <span class="model">floor</span>, which is illustrative. The Norwegian pilot uses six years. Research logs: a one-year <span class="model">floor</span>. The random seed is fixed at <span class="num">20260915,</span> so anyone can rerun the same records.
+Thesis: Ch. <span class="num">5</span>.</p>
+<p class="q"><strong>B5. Why ten years for the <span class="model">floor</span>?</strong>
+Ten years is illustrative. The Norwegian pilot sets six years, and that is a policy choice with no statutory basis I could find. I also run <span class="num">60</span> and <span class="num">72</span> months, and the conflict stays. The result does not depend on the exact number.
+Thesis: Ch. <span class="num">5,</span> Ch. <span class="num">4</span>; Appendix D.</p>
+<hr />
+<h2 class="sec">C. The model and the propositions</h2>
+<p><strong><span class="model">C1</span>. Walk me through the variables.</strong>
+- <strong><span class="model">alpha</span></strong>: can the <span class="model">payload</span> be read this month? <span class="num">1</span> means yes, <span class="num">0</span> means no.
+- <strong><span class="model">V</span></strong>: is the record verifiable this month?
+- <strong><span class="model">beta</span></strong>: can the patient link be read? This matters only on the broad reading.</p>
+<p>The model is about one variable, <span class="model">alpha</span>, plus the rule that links <span class="model">V</span> to <span class="model">alpha</span>.
+Thesis: Ch. <span class="num">4.1</span>, Table <span class="num">4.1</span>.</p>
+<p><strong><span class="model">C2</span>. Why months? Why not days?</strong>
+The law counts in months for these deadlines. The model uses a monthly grid, so each rule gives one clear month. Days would add detail but not change the result.
+<em>Limit: a monthly grid can hide a one-day overlap at the edge of a window.</em> Thesis: Ch. <span class="num">4.6</span>.</p>
+<p><strong><span class="model">C3</span>. What are <span class="model">C1</span>, <span class="model">C2</span> and <span class="model">C3</span>?</strong>
+- <strong><span class="model">C1</span>, the <span class="model">floor</span></strong>: the record must be verifiable for the whole <span class="model">floor</span> window.
+- <strong><span class="model">C2</span>, erasure</strong>: from the deadline on, the <span class="model">payload</span> must be gone (<span class="model">alpha</span> = 0).
+- <strong><span class="model">C3</span>, the <span class="model">ceiling</span></strong>: after the <span class="model">ceiling</span>, the research log must be gone (<span class="model">alpha</span> = 0).</p>
+<p><span class="model">C1</span> speaks about <span class="model">V</span>. <span class="model">C2</span> and <span class="model">C3</span> speak about <span class="model">alpha</span>. Everything depends on how <span class="model">V</span> and <span class="model">alpha</span> relate.
+Thesis: Ch. <span class="num">4.2</span> to <span class="num">4.4</span>.</p>
+<p class="q"><strong>C4. What does "tri-lateral" mean?</strong>
+It means three rules on the same record: the <span class="model">floor</span>, the erasure right, and the <span class="model">ceiling</span>. Two-rule models are the easy case. This model holds all three together.
+Thesis: Ch. <span class="num">4.5</span>.</p>
+<p class="q"><strong>C5. What are the two readings of "verifiable"?</strong>
+- <strong><span class="model">Reading I</span> (readable)</strong>: verifiable means the <span class="model">payload</span> can be read. No law says this. The reference software works this way: it keeps every message whole and never deletes.
+- <strong><span class="model">Reading II</span> (accountable)</strong>: verifiable means three things hold. Who acted and when stays intact. A binding <span class="model">commitment</span> to the <span class="model">payload</span> survives. Every loss of readability is logged.</p>
+<p>In <span class="model">Reading I</span>, an erased <span class="model">payload</span> is a broken record. In <span class="model">Reading II</span>, it is the record of a lawful erasure.
+(The thesis calls these <span class="model">Semantics I</span> and <span class="model">Semantics II</span>. The deck uses the same names.)
+Thesis: Ch. <span class="num">4.7</span>, Ch. <span class="num">4.8</span>.</p>
+<p class="q"><strong>C6. Walk me through <span class="model">Proposition <span class="num">1</span></span>.</strong>
+Under <span class="model">Reading I</span>, <span class="model">C2</span> needs <span class="model">alpha</span> = <span class="num">0</span> at the deadline. <span class="model">C1</span> needs <span class="model">V</span> = <span class="model">alpha</span> = <span class="num">1</span> across the <span class="model">floor</span>. If the deadline falls inside the <span class="model">floor</span> window, both cannot hold in the same month. So the model is infeasible.
+<em>Limit: <span class="model">Proposition <span class="num">1</span></span> is almost obvious once the reading is fixed. Its value is showing that the reading causes the conflict.</em>
+Thesis: Ch. <span class="num">4.7</span>; B3.<span class="num">1</span>.</p>
+<p class="q"><strong>C7. Walk me through <span class="model">Proposition <span class="num">2</span></span>.</strong>
+Under <span class="model">Reading II</span>, we can invalidate the <span class="model">payload</span> at the deadline. Alpha becomes <span class="num">0,</span> so <span class="model">C2</span> holds. The accessor fields, the <span class="model">commitment</span>, and the invalidation entry remain. So <span class="model">V</span> stays <span class="num">1,</span> and <span class="model">C1</span> holds. The proof is a recipe: invalidate at the earliest deadline.
+<em>Limit: <span class="model">C2</span> and <span class="model">C3</span> hold by construction. What can actually fail is the integrity check on the log.</em> Thesis: Ch. <span class="num">4.9</span>, B3.<span class="num">5</span>.</p>
+<p class="q"><strong>C8. Isn't <span class="model">Proposition <span class="num">2</span></span> true by design? You built it to pass.</strong>
+Partly, yes, and the thesis says so. The falsifiable part is the integrity check: if the log or the <span class="model">commitment</span> is broken, <span class="model">V</span> fails. That check is tested with tamper tests, and all three are detected.
+Thesis: Ch. <span class="num">5.7</span>; CODE_REVIEW M4.</p>
+<p class="q"><strong>C9. <span class="model">Proposition <span class="num">3</span></span>, in plain words?</strong>
+It gives the timing condition under which the three rules can be met together for one record. In plain terms: the record's <span class="model">ceiling</span> must end after its <span class="model">floor</span> ends, measured from where the <span class="model">ceiling</span> clock starts. If the clock starts too late, the windows can overlap again. The exact inequality is in the thesis.
+<em>Limit: the anchor depends on the legal start of the <span class="model">ceiling</span> clock, which is itself an interpretation.</em> Thesis: Ch. <span class="num">4.6</span>, B3.<span class="num">4</span>.
+Thesis: Ch. <span class="num">4.6</span>, B3.<span class="num">4</span>.</p>
+<p class="q"><strong>C10. <span class="model">Proposition <span class="num">4</span></span>, in plain words?</strong>
+It says that moving the log to another place can meet the <span class="model">ceiling</span>, but not the erasure right, because the right follows the data. It is argued from a stated legal premise, not proved. I say so openly.
+Thesis: B3.<span class="num">8</span>.</p>
+<p class="q"><strong>C11. What is "the collision with no request"?</strong>
+Research logs can conflict even if nobody asks for erasure. Under <span class="model">Reading I</span>, on the broad reading of <span class="law">Article <span class="num">68</span>(12</span>), <span class="num">39</span> of <span class="num">78</span> logs with no request still collide. This is a second, independent problem.
+<em>Limit: this needs the broad reading of <span class="law">Article <span class="num">68</span>(12</span>).</em> Thesis: Ch. <span class="num">4.4</span>, Corollary <span class="num">1.2</span>.</p>
+<p class="q"><strong>C12. Walk me through record <span class="num">3</span>.</strong>
+Created in month <span class="num">11</span>. The request comes in month <span class="num">115</span>. The deadline is month <span class="num">116</span>. The <span class="model">floor</span> runs to month <span class="num">131</span>. From month <span class="num">116</span> to <span class="num">131</span> the <span class="model">payload</span> must be gone and also verifiable. Under <span class="model">Reading I</span>, that is impossible. Under <span class="model">Reading II</span>, it is fine: the <span class="model">payload</span> is invalidated and the record stays verifiable.
+Thesis: Ch. <span class="num">4,</span> B1.<span class="num">1</span>.</p>
+<p class="q"><strong>C13. Walk me through record <span class="num">100</span>.</strong>
+A researcher's log, created in month <span class="num">7</span>. The permit ends in month <span class="num">10</span>. The <span class="model">ceiling</span> is month <span class="num">16</span> (six months later). The <span class="model">floor</span> runs to month <span class="num">19</span>. The collision is months <span class="num">16</span> to <span class="num">19</span>. Nobody asked for erasure.
+Thesis: B1.<span class="num">2</span>.</p>
+<hr />
+<h2 class="sec">D. The laws</h2>
+<p class="q"><strong>D1. Which laws?</strong>
+- <strong><span class="law">EHDS Regulation (EU) <span class="num">2025</span>/<span class="num">327</span></span></strong>: the main rules on secondary use and on audit logs. Key articles: <span class="num">68</span>(12) (six-month deletion), <span class="num">73</span>(1)(e) and <span class="num">73</span>(2) to (5) (one-year log retention), <span class="num">105</span> (dates).
+- <strong><span class="law">GDPR</span></strong>: <span class="law">Art. <span class="num">5</span>(1)</span>(c) (data minimisation), <span class="law">Art. <span class="num">17</span></span> (erasure), <span class="law">Art. <span class="num">17</span>(3)</span>(b) (exemption for legal obligations), <span class="law">Art. <span class="num">19</span></span> (notice to recipients).
+- <strong><span class="law">Recital <span class="num">26</span></span></strong>: pseudonymised data is still personal data.
+- <strong><span class="law">EDPS v SRB</span>, <span class="law">C-<span class="num">413</span>/<span class="num">23</span> P</span> (2025)</strong>: pseudonymised data can be personal depending on who holds the key.</p>
+<p class="pointer">Thesis: Ch. <span class="num">1.2</span>, Ch. <span class="num">2.3</span>.</p>
+<p class="q"><strong>D2. Why doesn't <span class="law">Article <span class="num">17</span>(3</span>)(b) solve it?</strong>
+<span class="law">Article <span class="num">17</span>(3</span>)(b) exempts erasure only so far as it is necessary for a legal duty. The duty to keep the audit record is real. The duty to delete on request is also real. The exemption does not say which duty wins for a given record. So the conflict stays.
+Thesis: Ch. <span class="num">1.2</span>, Ch. <span class="num">2.3</span>; script slide <span class="num">6</span>.</p>
+<p class="q"><strong>D3. What is the weakest legal step?</strong>
+The broad reading of <span class="law">Article <span class="num">68</span>(12</span>). It says the six-month deletion covers the environment's own access logs. That reading is my interpretation, not settled law. If it is wrong, Corollary <span class="num">1.2</span> and one branch of Corollary <span class="num">2.3</span> fall away.
+<em>Limit: only an authority can settle it. Datatilsynet has my <span class="law">GDPR</span> question since <span class="num">23</span> September. The EHDS question to Helsedirektoratet and the Ministry is still to be asked.</em> Thesis: Ch. <span class="num">6,</span> Ch. <span class="num">7</span>.</p>
+<p class="q"><strong>D4. Norway is not in the EU. Does the EHDS apply?</strong>
+Not yet. The EHDS must first be brought into the EEA Agreement. The EFTA register lists it as under scrutiny (26 November 2026).
+Thesis: Ch. <span class="num">1.4</span>, Ch. <span class="num">2.6</span>.</p>
+<p class="q"><strong>D5. What does the Norwegian privacy notice say?</strong>
+The Helsedirektoratet privacy notice (revised <span class="num">30</span> June 2026) says the MyHealth@EU search-and-view log keeps the health professional's name, registration number, role, institution type, place and lookup time for six years. The legal basis is <span class="law">GDPR</span> <span class="law">Art. <span class="num">6</span>(1)</span>(c) and the <span class="law">Patient Records Act</span> §<span class="num">22</span>.
+<em>Limit: this is a notice, not a decision on the EHDS question.</em> Thesis: Ch. <span class="num">2.6</span>, Appendix D.</p>
+<p class="q"><strong>D6. Is what remains of the patient's record anonymous?</strong>
+No. The residue is pseudonymised, so it stays personal data. The thesis states this as a limit. It does not claim anonymity.
+Thesis: Ch. <span class="num">4.8</span>, Ch. <span class="num">6</span>.</p>
+<p class="q"><strong>D7. Why keep the patient link at all after an erasure request?</strong>
+The auditor needs to know which patient a log entry belongs to. Deleting the link would break the audit trail. Keeping it is a residue, and the thesis says so.
+Thesis: B4.<span class="num">8</span>.</p>
+<hr />
+<h2 class="sec">E. The literature</h2>
+<p class="q"><strong>E1. What does the literature say?</strong>
+- <strong>Crypto-erasure on ledgers</strong>: Aikebaier (2026) is a systematisation. It is a preprint, not peer-reviewed. It names erasure under multiple retention rules as an open problem.
+- <strong>Redactable and sanitisable records</strong>: Ateniese et al. (2005, 2017) show that records can be changed in controlled ways. That is different from deleting them.
+- <strong>Monitoring <span class="law">GDPR</span></strong>: Arfelt, Basin and Debois (2019) check <span class="law">GDPR</span> rules over logs. They do not handle the retention conflict.
+- <strong>Accumulators</strong>: Camenisch and Lysyanskaya (2002) give the proof tools for revocation.
+- <strong>NIST SP <span class="num">800</span>-<span class="num">88</span> Rev. <span class="num">2</span></strong> recognises cryptographic erasure as a sanitisation method.</p>
+<p class="pointer">Thesis: Ch. <span class="num">2.4</span>, Ch. <span class="num">2.5</span>.</p>
+<p class="q"><strong>E2. What is the gap?</strong>
+The main gap: no published work gives a formal model of the three-rule conflict on the same records. The primitives exist. The model does not.
+Thesis: Ch. <span class="num">2.9</span>.</p>
+<p class="q"><strong>E3. Is the literature review systematic?</strong>
+It follows a stated protocol, with search rounds, selection criteria, and a Boolean string for replication. Section <span class="num">2.1</span>.<span class="num">7</span> states its limits.
+<em>Limit: it is a structured review, not a full systematic review of every database.</em> Thesis: Ch. <span class="num">2.1</span>.</p>
+<p class="q"><strong>E4. Which sources are weakest?</strong>
+The third band of Table <span class="num">2.1</span>: preprints and industry sources. They are used only to show where the thesis sits. No claim rests on any one of them alone.
+Thesis: Ch. <span class="num">2.8</span>.</p>
+<hr />
+<h2 class="sec">F. The code</h2>
+<p class="q"><strong>F1. What is inside the code?</strong>
+- <strong>trf_checker.py</strong>: the model. It checks <span class="model">C1</span>, <span class="model">C2</span> and <span class="model">C3</span> month by month, under both readings. It also runs the exhaustive search.
+- <strong>crypto_envelope.py</strong>: real AES-<span class="num">256</span>-GCM encryption, with one data key per record.
+- <strong><span class="model">Merkle</span> log</strong>: the append-only log of creation and invalidation entries.
+- <strong>z3_check.py</strong>: an independent solver check.
+- <strong>sensitivity.py</strong> and <strong>sensitivity_secondary.py</strong>: test how the results move when the <span class="model">floor</span>, the response period and the <span class="model">ceiling</span> change.
+- <strong>synthea_layer.py</strong>: the realism check on Synthea payloads.
+- <strong>app.py</strong> and <strong>ui.py</strong>: the Streamlit app.
+- <strong>norwegian_layer.py</strong> and <strong>cross_sector_check.py</strong>: the Norwegian and cross-sector checks.</p>
+<p class="pointer">Thesis: Ch. <span class="num">5,</span> Appendix A.</p>
+<p class="q"><strong>F2. How does the checker work, step by step?</strong>
+<span class="num">1</span>. Create a record with its dates: creation, request, deadline, permit end.
+<span class="num">2</span>. For each month, compute <span class="model">alpha</span> (readable) and <span class="model">V</span> (verifiable).
+<span class="num">3</span>. Check <span class="model">C1</span> over the <span class="model">floor</span> window, <span class="model">C2</span> at the deadline, and <span class="model">C3</span> at the <span class="model">ceiling</span>.
+<span class="num">4</span>. Report any violation with its month.
+<span class="num">5</span>. Under <span class="model">Reading II</span>, also check the integrity of the log and the <span class="model">commitment</span>.
+Thesis: Ch. <span class="num">5</span>.</p>
+<p class="q"><strong>F3. How does the encryption work?</strong>
+Each <span class="model">payload</span> gets its own random <span class="num">256</span>-bit data key. The <span class="model">payload</span> is encrypted with AES-<span class="num">256</span>-GCM. The key is wrapped with a second key. A salted <span class="model">commitment</span>, a hash, binds the <span class="model">payload</span> without showing it. Erasure means destroying the data key, and the ciphertext and the salt.
+<em>Limit: destroying a key is attested, not proved. A hardware security module is recommended for key custody.</em> Thesis: Ch. <span class="num">4.9</span>, B4.<span class="num">1</span> to B4.<span class="num">3</span>.</p>
+<p class="q"><strong>F4. What does the code not do?</strong>
+- It does not protect against rewriting the whole log. That needs roots published outside the operator's control. The thesis specifies this and does not build it.
+- It is not a deployed system.
+- It uses synthetic data only.
+- The dynamic accumulator is specified, not implemented.</p>
+<p class="pointer">Thesis: Ch. <span class="num">5.7</span>, Ch. <span class="num">6.1</span>.</p>
+<p class="q"><strong>F5. How many tests?</strong>
+The code review reports <span class="num">56</span> automated tests passing. The Z3 check reports <span class="num">9</span> of <span class="num">9</span>. The exhaustive search covers <span class="num">2</span> to the power <span class="num">14</span> <span class="model">alpha</span> patterns.
+Thesis: CODE_REVIEW §<span class="num">1</span>.</p>
+<hr />
+<h2 class="sec">G. How the code was audited and fixed</h2>
+<p class="q"><strong>G1. How was the code audited?</strong>
+Two review passes, recorded in CODE_REVIEW.md. The first pass verified every reported figure. Each finding was checked against the code, and the result was rerun from clean.
+Thesis: Code review record.</p>
+<p class="q"><strong>G2. What did the first pass find?</strong>
+One critical and sixteen major findings. The critical one: the reproduction README gave the wrong reference <span class="model">commitment</span> for record <span class="num">100</span>. An examiner following it would think a correct reproduction had failed. It was corrected in both repositories.
+Thesis: CODE_REVIEW §<span class="num">2</span>.</p>
+<p class="q"><strong>G3. Which major bugs matter most?</strong>
+- The <span class="num">54</span> tests cited in the appendix were not in the repository. Now fixed: the tests are included and pass.
+- The brute-force check gave a wrong answer when the horizon was too short. It now raises an error.
+- The global audit log grew on every rerun of the hosted app. Each population now has its own log.
+- The checker exited with code <span class="num">0</span> even on failure. It now fails.</p>
+<p class="pointer">Thesis: CODE_REVIEW §<span class="num">2,</span> §<span class="num">3</span>.</p>
+<p class="q"><strong>G4. What did the second pass find?</strong>
+That the first fix for the audit log was itself flawed. Two populations generated before invalidation shared one log. It is now fixed: each record is bound to its own log when created.
+Thesis: CODE_REVIEW §<span class="num">3,</span> P2-<span class="model">C1</span>.</p>
+<p class="q"><strong>G5. Did any result change after the review?</strong>
+No. A fresh run reproduces every reported figure byte for byte. The changes were to wording, paths, and the checks.
+Thesis: CODE_REVIEW §<span class="num">1,</span> §<span class="num">4</span>.</p>
+<p class="q"><strong>G6. How do you know the code matches the model?</strong>
+Three independent checks agree: the exhaustive search, the Z3 solver, and the Synthea run. The Synthea run changed every <span class="model">commitment</span>, and no count changed.
+<em>Limit: this shows the code implements the model. It is not independent proof of the law.</em> Thesis: Ch. <span class="num">5.8</span>.</p>
+<p class="q"><strong>G7. What was the red-team review?</strong>
+Seven simulated critics, R1 to R7: a cryptographer, a formal-methods reviewer, a data-protection lawyer, a systems engineer, a logistics professor, a prior-art hunter, and a relevance sceptic. Each attack and its answer is recorded.
+Thesis: RED_TEAM.md.</p>
+<hr />
+<h2 class="sec">H. Hard questions and how to answer them</h2>
+<p class="q"><strong>H1. "This is crypto-shredding with a new name."</strong>
+Concede the primitive is standard. The contribution is the formal model, the definition of verifiable, and the log that survives erasure.</p>
+<p class="q"><strong>H2. "Why not delete the record and log the deletion?"</strong>
+That is close to the mechanism. The point is that the log must survive, and it must not hold the <span class="model">payload</span>. Deleting the whole record would break the audit chain.</p>
+<p class="q"><strong>H3. "Can the operator rewrite the log?"</strong>
+Concede. The <span class="model">Merkle</span> log detects a mismatch between a record and its log. It does not stop a full rewrite. A rewrite needs roots published outside the operator's control. That is specified, not built.</p>
+<p class="q"><strong>H4. "Is the residue anonymous?"</strong>
+No. It is pseudonymised, so it stays personal data. That is a limit.</p>
+<p class="q"><strong>H5. "Who endorses <span class="model">Reading II</span>?"</strong>
+No authority has yet. The question is open with Datatilsynet and not yet asked to Helsedirektoratet. The thesis says so.</p>
+<p class="q"><strong>H6. "Isn't <span class="model">Proposition <span class="num">1</span></span> trivial?"</strong>
+Yes, once the reading is fixed. Its job is to show that the reading is the cause.</p>
+<p class="q"><strong>H7. "Synthetic data. What can it show?"</strong>
+It shows that the design works on realistic structure. It does not show Norwegian frequencies or costs.</p>
+<p class="q"><strong>H8. "What would change your mind?"</strong>
+A regulator rejects <span class="model">Reading II</span>, or a real log shows that the integrity check fails in practice.</p>
+<p class="q"><strong>H9. "Why is this a logistics thesis?"</strong>
+The problem is information moving, being kept, and being removed on time. That is logistics of information.
+Thesis: Ch. <span class="num">1.4</span>, Ch. <span class="num">2.7</span>.</p>
+<p class="q"><strong>H10. "What is your contribution in one sentence?"</strong>
+The conflict comes from reading "verifiable" as "readable". Read it as "accountable", and the design meets all three rules.</p>
+<hr />
+<p><em>Pages refer to the thesis and the code repository. Full derivations are in the viva book, Part B.</em></p></body></html>
