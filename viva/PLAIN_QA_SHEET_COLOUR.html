@@ -249,4 +249,216 @@ Thesis: Ch. <span class="num">1.4</span>, Ch. <span class="num">2.7</span>.</p>
 <p class="q"><strong>H10. "What is your contribution in one sentence?"</strong>
 The conflict comes from reading "verifiable" as "readable". Read it as "accountable", and the design meets all three rules.</p>
 <hr />
+<hr />
+<h2 class="sec">I. Design Science Research (DSR), in full</h2>
+<p><strong>I1. What is Design Science Research?</strong>
+DSR is a method for research that builds a useful designed thing (an "artefact") and checks it against a real problem. Here the artefact is a model, a mechanism, and a working demonstration. The question it answers is "can this be designed, and does it work?" rather than "what do people think?"
+<em>Academic: DSR builds and evaluates artefacts against a problem environment (utility) and a knowledge base (rigour) (Hevner et al., 2004).</em> Thesis: Ch. <span class="num">3.1</span>, pp. <span class="num">37</span> to <span class="num">39</span>.</p>
+<p><strong>I2. Why DSR and not another method?</strong>
+Four reasons, in plain terms:
+- A survey or interview gives opinions. Our problem is a conflict between rules. Opinions cannot show that a design is possible.
+- A literature review alone gives synthesis. But the gap is that no design exists. A review cannot fill a gap that is a missing design.
+- Formal methods alone give a model with no working system. That leaves the question "does it run?" open.
+- DSR gives a design, a check of the design, and a clear statement of what it does not show.</p>
+<p><em>Academic: the problem is a missing artefact, so a design-oriented method is the appropriate paradigm (Hevner et al., <span class="num">2004</span>; Peffers et al., 2007).</em> Thesis: §<span class="num">3.1</span> and §<span class="num">3.2</span>.</p>
+<p><strong>I3. What are Peffers' six activities, and where are they in the thesis?</strong>
+<span class="num">1</span>. Problem identification: the conflict, shown from primary sources (Ch. <span class="num">1</span> and 2).
+<span class="num">2</span>. Objectives: the research question and three sub-questions (Ch. <span class="num">1</span>.3).
+<span class="num">3</span>. Design and development: the TRF Model, the two readings, the propositions, the mechanism (Ch. 4).
+<span class="num">4</span>. Demonstration: the code, on <span class="num">200</span> synthetic records (Ch. 5).
+<span class="num">5</span>. Evaluation: proofs, exhaustive search, the Z3 solver, the Synthea check, and limits (Ch. <span class="num">5</span> and 6).
+<span class="num">6</span>. Communication: the thesis and the app (Ch. <span class="num">6</span> and 7).</p>
+<p><em>A formal-modelling step is added between <span class="num">2</span> and <span class="num">3,</span> because the problem is first stated as a feasibility question.</em> Thesis: §<span class="num">3.2</span> and §<span class="num">3.3</span>.</p>
+<p><strong>I4. What kind of artefacts did you make?</strong>
+Two of Hevner's four levels, claimed honestly:
+- a <strong>model</strong> (the TRF Model: variables, three rules, two readings, propositions);
+- a <strong>partial instance</strong> (the checker and the viewer, over synthetic data).</p>
+<p>No deployed system is claimed. The mechanism specification could also be read as a method. That reading is mine, and the thesis does not say it.
+Thesis: §<span class="num">3.3</span>, §<span class="num">5.2</span>.</p>
+<p><strong>I5. How was the artefact evaluated?</strong>
+Analytically, not in a live setting. Internal validity is checked by proof and by executable checks. External validity is checked against verified infrastructure, requirement by requirement (Table <span class="num">4</span>.1). Reliability is checked by a fixed seed, so anyone can rerun the same results.
+<em>Limit: this is an artificial evaluation. Utility in real operation, and whether people accept the design, are not evaluated.</em> Thesis: §<span class="num">3.7</span>, §<span class="num">6.6</span>.</p>
+<p><strong>I6. Why were interviews designed but not run?</strong>
+The instrument is in Appendix C: eight experts, a semi-structured guide, and <span class="num">16</span> rating items. Running it means processing personal data about identifiable people. That needs Sikt notification, which takes four to six weeks. The thesis lists it as future work.
+<em>Limit: the evaluation does not include practitioner views.</em> Thesis: §<span class="num">3.8</span>, Appendix C, §<span class="num">7.5</span>.</p>
+<p><strong>I7. How does DSR fit Hevner's seven guidelines?</strong>
+The thesis does not table them. I mapped them myself, in the viva book (B5.5). Problem relevance: the <span class="num">2029</span> deadline and the Norwegian pilot. Rigour: primary legal sources, stated proofs, a reproducible code base. Contributions: four bounded contributions.
+<em>Limit: this mapping is my reading, not the thesis's own.</em> Thesis: Statement of Contribution, pp. ix to x.</p>
+<hr />
+<h2 class="sec">J. The literature review, section by section</h2>
+<p><strong>J1. What is the literature review for?</strong>
+It answers three questions: what does the law require, what has been built, and where is the gap. It has seven parts, <span class="num">2.2</span> to <span class="num">2.8</span>, then the gaps (2.9) and the positioning (2.10).</p>
+<p><strong>J2. Section <span class="num">2.1</span>: how was the review done?</strong>
+It states a protocol: the sources searched, the search rounds, the selection criteria, and a Boolean string so others can repeat it. Section <span class="num">2.1</span>.<span class="num">7</span> names its limits.
+<em>Limit: it is a structured review, not an exhaustive one.</em> Thesis: Ch. <span class="num">2.1</span>.</p>
+<p><strong>J3. Section <span class="num">2.2</span>: the cross-border landscape.</strong>
+The <span class="law">EHDS Regulation (EU) <span class="num">2025</span>/<span class="num">327</span></span> entered into force on <span class="num">26</span> March <span class="num">2025</span>. It is phased in over several years. Cross-border exchange already runs on the NCP platform (NCPeH in Norway). The two layers are now converging.
+Thesis: §<span class="num">2.2</span>.</p>
+<p><strong>J4. Section <span class="num">2.3</span>: the three retention regimes.</strong>
+This is the core tension. Three sources each set a duty, and none resolves the others:
+- the technical audit profile (IHE ATNA), which sets audit logging;
+- the <span class="law">EHDS Regulation</span>, which sets the one-year log <span class="model">floor</span> and the six-month deletion <span class="model">ceiling</span>;
+- <span class="law">GDPR</span> <span class="law">Article <span class="num">17</span></span>, which sets the right to erasure.</p>
+<p class="pointer">Thesis: §<span class="num">2.3</span>, §<span class="num">1.2</span>.</p>
+<p><strong>J5. Section <span class="num">2.4</span>: cryptographic approaches.</strong>
+Four strands: trusted hardware (KONFIDO), blockchain audit logs, zero-knowledge proofs (ZK-EHR), and crypto-shredding and erasure in integrity structures. Each addresses part of the problem.
+<em>Limit: the cryptographic primitives are established. The contribution is not a new primitive.</em> Thesis: §<span class="num">2.4</span>.</p>
+<p><strong>J6. Section <span class="num">2.5</span>: formal approaches to compliance.</strong>
+Legal compliance can be treated as a satisfiability problem. Feng et al. (2023) do this for legal rules with temporal logic and SMT solvers. Our method follows the same tradition, so the novelty claim is bounded.
+Thesis: §<span class="num">2.5</span>.</p>
+<p><strong>J7. Section <span class="num">2.6</span>: the Norwegian infrastructure.</strong>
+Three layers: governance through Helsedataservice, data custodians (registries), and analytical processing in secure environments. Folkehelseinstituttet has been designated the national coordinating access body. The number of access bodies is not yet settled.
+Thesis: §<span class="num">2.6</span>.</p>
+<p><strong>J8. Section <span class="num">2.7</span>: the information logistics framing.</strong>
+The problem is framed as the flow and storage of information under rules. The framing uses the discipline's own definitions. It is why this is a logistics thesis.
+Thesis: §<span class="num">2.7</span>.</p>
+<p><strong>J9. Section <span class="num">2.8</span>: the comparison.</strong>
+Table <span class="num">2.1</span> compares the nearest systems on six points: cross-border scope, hardware dependency, erasure, primary or secondary use, Norwegian context, and a formal model of the conflict. Only this thesis has a formal model of the conflict and cross-border scope together.
+<em>Limit: some rows are preprints or industry sources. They show position, not weight.</em> Thesis: §<span class="num">2.8</span>, Table <span class="num">2.1</span>.</p>
+<p><strong>J10. Section <span class="num">2.9</span>: the four gaps.</strong>
+<span class="num">1</span>. Formal: no published formal model of the three rules together. This is the primary gap.
+<span class="num">2</span>. Application: the primitives exist, but nobody applied them to this audit trail.
+<span class="num">3</span>. Context: Norway's SPE criteria are still in hearing form, and the operational reality is fragmented.
+<span class="num">4</span>. Legal-technical: the regulatory corridor for key deletion has not been mapped onto audit trails.</p>
+<p class="pointer">Thesis: §<span class="num">2.9</span>.</p>
+<p><strong>J11. Section <span class="num">2.10</span>: the positioning.</strong>
+The thesis claims the formal characterisation, the reading of verifiability, and the mechanism. It does not claim the primitives, the general method, or the reconciliation idea itself.
+Thesis: §<span class="num">2.10</span>.</p>
+<hr />
+<h2 class="sec">K. Competitors and rival designs</h2>
+<p><strong>K1. Who are the closest competitors?</strong>
+- <strong>KONFIDO (2019)</strong>: a blockchain audit log on OpenNCP, with trusted hardware (Intel SGX). It treats unchangeable records as a feature, so it does not meet erasure.
+- <strong>ZK-EHR (Albalwy, 2026)</strong>: zero-knowledge checks of access across institutions. It handles revocation, not the retention conflict.
+- <strong>Ledger crypto-erasure (Aikebaier, 2026)</strong>: a systematisation of erasure on public ledgers. It excludes retention law by scope.
+- <strong>Crypto-shredding pattern (VeritasChain, 2026)</strong>: delete a key on request. Industry source, asserted, no model.
+- <strong>SPUHiN criteria (2025)</strong>: a Norwegian policy framework. It does not address erasure at any grade.</p>
+<p class="pointer">Thesis: Table <span class="num">2.1</span>.</p>
+<p><strong>K2. What is the difference from each?</strong>
+- Against KONFIDO: our design is software only, and personal data stays off the log.
+- Against ZK-EHR: we address retention, not just access.
+- Against Aikebaier: we treat all three rules, not only erasure.
+- Against crypto-shredding: we add the <span class="model">ceiling</span>, a formal model, and a checkable record.</p>
+<p class="pointer">Thesis: Table <span class="num">2.1</span>, §<span class="num">2.4</span>.</p>
+<p><strong>K3. Which rival designs did you test?</strong>
+Six rivals, each with a reason it fails:
+<span class="num">1</span>. Do nothing and rely on <span class="law">Article <span class="num">17</span>(3</span>)(b). Fails, because the exemption covers only what is necessary, and <span class="law">Article <span class="num">68</span>(12</span>) has no such exemption.
+<span class="num">2</span>. Anonymise the record. Fails, because accountability needs identifiable logs.
+<span class="num">3</span>. Pseudonymise only. Fails, because pseudonymised data is still personal data (<span class="law">Recital <span class="num">26</span></span>).
+<span class="num">4</span>. Delete the whole entry and log the deletion. Fails the <span class="model">floor</span>, because there is no <span class="model">commitment</span> to show what was deleted. We concede it is close for cross-border records.
+<span class="num">5</span>. Keep recoverable encrypted copies (DePaul). Fails the <span class="model">ceiling</span>, because keyed copies stay personal data.
+<span class="num">6</span>. Move the logs out at permit closure. Meets the <span class="model">ceiling</span>, but not the right (<span class="model">Proposition <span class="num">4</span></span>).</p>
+<p class="pointer">Thesis: §<span class="num">4.10</span>.</p>
+<p><strong>K4. What is the strongest attack on novelty?</strong>
+"This is framing, not a contribution." Our answer: the framing has consequences. <span class="model">Proposition <span class="num">1</span></span> rules out a whole class of designs. The mechanism follows from the proof.
+<em>The second attack: "DePaul already did this."</em> They reach a similar engineering insight, and we credit it. The difference is direction: they keep recoverable copies, which the <span class="model">ceiling</span> forbids, and they have no verifiability semantics.
+Thesis: B6.<span class="num">3,</span> §<span class="num">2.4</span>.</p>
+<hr />
+<h2 class="sec">L. The propositions, in plain English and in academic form</h2>
+<p><strong>L1. What is the model, in one paragraph?</strong>
+Each record has one key variable, <span class="model">alpha</span>: can the <span class="model">payload</span> be read this month? A second variable, <span class="model">V</span>, says whether the record is verifiable. Three rules apply: <span class="model">C1</span> (the <span class="model">floor</span>: stay verifiable for the <span class="model">floor</span> window), <span class="model">C2</span> (erasure: <span class="model">payload</span> unreadable from the deadline), <span class="model">C3</span> (<span class="model">ceiling</span>: research logs gone six months after the permit ends, on the broad reading). The result depends on how <span class="model">V</span> relates to <span class="model">alpha</span>.
+Thesis: §<span class="num">4.2</span> to §<span class="num">4.5</span>.</p>
+<p><strong>L2. <span class="model">Proposition <span class="num">1</span></span>, plain.</strong>
+If "verifiable" means "readable", some records have no possible schedule. That happens when the erasure deadline falls inside the <span class="model">floor</span> window. The two demands contradict each other in one month.
+<em>Academic: under <span class="model">Semantics I</span>, the constraint system {<span class="model">C1</span>, <span class="model">C2</span>, <span class="model">C3</span>} is infeasible for any record whose erasure or <span class="model">ceiling</span> deadline falls on or before the end of its <span class="model">floor</span> window.</em> Thesis: §<span class="num">4.6</span>, B3.<span class="num">1</span>.
+<em>Limit: <span class="model">Proposition <span class="num">1</span></span> is nearly immediate once the reading is fixed. Its value is that it shows the reading is the cause.</em></p>
+<p><strong>L3. Corollary <span class="num">1.1</span>, plain.</strong>
+For cross-border records under the Norwegian six-year pilot <span class="model">floor</span>, any erasure request arriving before the last month of the window collides.
+<em>Academic: infeasible whenever t_r(a) ≤ t(a) + F(a) − δ, with F the national <span class="model">floor</span>.</em> Thesis: §<span class="num">4.6</span>, B3.<span class="num">2</span>.</p>
+<p><strong>L4. Corollary <span class="num">1.2</span>, plain.</strong>
+Research logs collide even with no erasure request, if the <span class="model">ceiling</span> reaches them on the broad reading. In our run, <span class="num">39</span> of <span class="num">78</span> such logs collide.
+<em>Academic: the <span class="model">ceiling</span> disjunct of <span class="model">Proposition <span class="num">1</span></span>, applied to secondary records with ρ = <span class="num">1,</span> gives infeasibility without any request.</em> Thesis: §<span class="num">4.6</span>, B3.<span class="num">3</span>.
+<em>Limit: this needs the broad reading of <span class="law">Article <span class="num">68</span>(12</span>). The authority has not confirmed it.</em></p>
+<p><strong>L5. <span class="model">Proposition <span class="num">2</span></span>, plain.</strong>
+If "verifiable" means "accountable", every record can meet all three rules, whatever the dates and the <span class="model">floor</span>.
+The trick: at the deadline, we invalidate the <span class="model">payload</span> (<span class="model">alpha</span> becomes 0). The accessor fields, the <span class="model">commitment</span>, and the invalidation entry stay, so the record stays verifiable. No rule is broken.
+<em>Academic: under <span class="model">Semantics II</span>, {<span class="model">C1</span>, <span class="model">C2</span>, <span class="model">C3</span>} is jointly satisfiable for every record, request pattern, and <span class="model">floor</span>, by constructive invalidation at t^I = min(t_r + δ, t_π + <span class="num">6,</span> t + P).</em> Thesis: §<span class="num">4.7</span>, B3.<span class="num">5</span>.
+<em>Limit: <span class="model">C2</span> and <span class="model">C3</span> hold by construction. The part that can fail is the integrity check on the log.</em></p>
+<p><strong>L6. Corollaries <span class="num">2.1</span> and <span class="num">2.2</span>, plain.</strong>
+- <span class="num">2.1</span>: the system does not need to predict the future. It reacts when a request or a permit expiry happens.
+- <span class="num">2.2</span>: the same mechanism works whatever <span class="model">floor</span> the law or the controller sets.</p>
+<p><em>Academic: t^I is a minimum of event times, each known when its event occurs; F enters <span class="model">C1</span> only as the window's end.</em> Thesis: §<span class="num">4.7</span>, B3.<span class="num">6</span>.</p>
+<p><strong>L7. Corollary <span class="num">2.3</span>, plain.</strong>
+If an auditor needs part of the logged data, keep that part with the accessor fields. This works everywhere, except where the kept part is health data in a research environment. There the old collision comes back for that part.
+<em>Academic: partition the <span class="model">payload</span> into needed and rest parts, and retain the needed part; the trajectory of <span class="model">Proposition <span class="num">2</span></span> applies to the rest.</em> Thesis: §<span class="num">4.7</span>, B3.<span class="num">7</span>.</p>
+<p><strong>L8. <span class="model">Proposition <span class="num">3</span></span>, plain.</strong>
+A <span class="model">ceiling</span> clashes with a <span class="model">floor</span> only if it ends on or before the <span class="model">floor</span> ends. If both clocks start at the same time, the clash is visible in the statute. If the clocks start at different events, the statute can look harmless. Only each record's dates reveal the clash.
+<em>Academic: with a <span class="model">floor</span> of F months from t(a) and a <span class="model">ceiling</span> of L months from e(a) ≥ t(a), joint satisfiability holds iff e(a) + L &gt; t(a) + F.</em> Thesis: §<span class="num">4.6</span>, B3.<span class="num">4</span>.
+<em>Limit: the anchor depends on the legal start of the <span class="model">ceiling</span> clock. That start is an interpretation.</em></p>
+<p><strong>L9. <span class="model">Proposition <span class="num">4</span></span>, plain.</strong>
+Moving the logs to another place can meet the <span class="model">ceiling</span>. It does not meet the right to erasure, because that right follows the data to whoever holds it.
+<em>Academic: this result depends on the explicit legal premise that a controller receiving a relocated record also receives the <span class="law">Article <span class="num">17</span>(1</span>) obligation.</em> Thesis: §<span class="num">4.10</span>, B3.<span class="num">8</span>.
+<em>Limit: the premise is stated, not derived. A lawyer can reject it.</em></p>
+<p><strong>L10. What is "proved" and what is "argued"?</strong>
+Propositions <span class="num">1</span> to <span class="num">3</span> are proved, informally, and checked by code and by the Z3 solver. <span class="model">Proposition <span class="num">4</span></span> is argued from a stated premise. The thesis keeps the two apart.
+Thesis: §<span class="num">4.6</span> to §<span class="num">4.10</span>, Ch. <span class="num">5</span>.</p>
+<hr />
+<h2 class="sec">M. The code: components, and how to run them</h2>
+<p><strong>M1. What are the main components?</strong>
+- <strong>trf_checker.py</strong>: the feasibility checker. It generates the <span class="num">200</span> records, checks <span class="model">C1</span> to <span class="model">C3</span> month by month under both readings, and runs the exhaustive search. Running it reproduces <span class="num">95,</span> <span class="num">90,</span> <span class="num">39,</span> <span class="num">0</span> and <span class="num">138</span>. This is the load-bearing component.
+- <strong>crypto_envelope.py</strong>: an optional module with real AES-<span class="num">256</span>-GCM. Each <span class="model">payload</span> gets its own random <span class="num">256</span>-bit data key. Destroying the key makes the <span class="model">payload</span> unrecoverable. Destruction itself is attested, not proved.
+- <strong>z3_check.py</strong>: an optional module. It asks the Z3 solver whether any record, inside the stated bounds, contradicts Propositions <span class="num">1</span> to <span class="num">3</span>. Each check is posed as "find a counterexample".
+- <strong>sensitivity.py</strong> and <strong>sensitivity_secondary.py</strong>: test how the results move when the <span class="model">floor</span>, the response period and the <span class="model">ceiling</span> change.
+- <strong>synthea_layer.py</strong>: the realism check. It replaces the synthetic byte strings with Synthea FHIR R4 records and reproduces the realism table.
+- <strong>norwegian_layer.py</strong> and <strong>cross_sector_check.py</strong>: the Norwegian context and a police-register case outside health.
+- <strong>app.py</strong> and <strong>ui.py</strong>: the Streamlit app. The app shows results from the checker unchanged. The interface computes nothing itself.</p>
+<p class="pointer">Thesis: Ch. <span class="num">5</span> and Appendix A.</p>
+<p><strong>M2. How does the checker decide a record?</strong>
+<span class="num">1</span>. Create the record: creation, request, deadline, permit end.
+<span class="num">2</span>. Each month: compute <span class="model">alpha</span> and <span class="model">V</span>.
+<span class="num">3</span>. Check <span class="model">C1</span> across the <span class="model">floor</span>, <span class="model">C2</span> at the deadline, <span class="model">C3</span> at the <span class="model">ceiling</span>.
+<span class="num">4</span>. Report any violation with its month.
+<span class="num">5</span>. Under <span class="model">Semantics II</span>, also check the log and the <span class="model">commitment</span>.</p>
+<p class="pointer">Thesis: Ch. <span class="num">5</span>.</p>
+<p><strong>M3. How does the encryption work, in plain words?</strong>
+A random key is made for each <span class="model">payload</span>. The <span class="model">payload</span> is encrypted with it. The key is wrapped with a second key. A salted <span class="model">commitment</span>, a hash, proves what the <span class="model">payload</span> was without showing it. Erasure means destroying the data key, and the ciphertext and salt.
+<em>Limit: destroying a key is attested, not proved. A hardware security module is recommended.</em> Thesis: B4.<span class="num">1</span> to B4.<span class="num">3,</span> §<span class="num">4.9</span>.</p>
+<p><strong>M4. What is the <span class="model">Merkle</span> log?</strong>
+An append-only list of entries, built as a tree. Each entry can be proved to be in the log with a short proof, against a root hash. The construction follows Certificate Transparency.
+<em>Limit: it detects a mismatch between a record and its log. It does not, by itself, stop someone rewriting the whole log. A root published outside the operator's control is needed for that.</em> Thesis: B4.<span class="num">3,</span> Ch. <span class="num">5.7</span>.</p>
+<p><strong>M5. How do I run it?</strong>
+From the code repository: <code>python3 trf_checker.py</code> prints the four headline numbers and the invalidation count. <code>python3 z3_check.py</code> runs the solver check if the Z3 package is installed. The Streamlit app runs the same code.
+Thesis: Appendix A.</p>
+<p><strong>M6. What does the code not do?</strong>
+- It does not stop a full log rewrite on its own.
+- It is not deployed.
+- It uses synthetic data.
+- The accumulator is specified, not built.</p>
+<p class="pointer">Thesis: Ch. 5.7, Ch. 6.1.</p>
+<hr />
+<h2 class="sec">N. General master defence questions, short answers</h2>
+<p><strong>N1. What is your research question?</strong>
+How can a verifiable crypto-erasure mechanism reconcile the three retention rules for cross-border health data under the EHDS, while keeping audit integrity in a Norwegian setting? Thesis: §1.3.</p>
+<p><strong>N2. What are your three sub-questions?</strong>
+SQ1: where exactly do the rules conflict, and under what conditions are they jointly satisfiable? SQ2: can an invalidation mechanism satisfy all three? SQ3: how would it fit Norway's infrastructure? Thesis: §1.3.</p>
+<p><strong>N3. What is your contribution?</strong>
+Four bounded contributions: the formal model, Propositions 1 to 3 proved and checked, the mechanism specification with its residue, and the Norwegian integration analysis. Thesis: Statement of Contribution.</p>
+<p><strong>N4. What is new, and what is borrowed?</strong>
+New: the formal model of the three-rule conflict, and the reading of verifiability that decides it. Borrowed: the cryptography, the Merkle log, the satisfiability method. Thesis: B6.1.</p>
+<p><strong>N5. What are the limits?</strong>
+Synthetic data. No deployment. Informal proofs. Key destruction attested, not proved. The residue is pseudonymised, not anonymous. The broad reading of Article 68(12) is unconfirmed. Thesis: Ch. 6.</p>
+<p><strong>N6. How valid is your evaluation?</strong>
+Internal validity: proofs and executable checks. External validity: the requirements in Table 4.1. It is artificial, not naturalistic. Thesis: §3.7.</p>
+<p><strong>N7. How reliable is it?</strong>
+Deterministic, with a fixed seed (20260915), and every command has a recorded output. The results reproduce byte for byte after review. Thesis: CODE_REVIEW §1.</p>
+<p><strong>N8. What about ethics?</strong>
+No real patient data was requested or obtained. Interviews were designed but not run, pending Sikt notification. Thesis: §3.9.</p>
+<p><strong>N9. How does this generalise?</strong>
+The structure (floor, right, ceiling) is probably not specific to health. A Norwegian police-register case shows the same structure outside health. Thesis: §6.9, §6.10.</p>
+<p><strong>N10. What future work follows?</strong>
+Run the practitioner panel after Sikt approval. Get legal answers from the authorities. Build the roots and the accumulator. Test in a real environment. Thesis: §7.5.</p>
+<p><strong>N11. What would you do differently?</strong>
+Possible answer, as the candidate: earlier contact with the authority, and an interview run sooner. Be honest and specific, not defensive.</p>
+<p><strong>N12. Why is this a logistics thesis?</strong>
+It is about information flow, storage, and removal under rules. The discipline's own definitions cover that. Thesis: §2.7.</p>
+<p><strong>N13. What did you learn?</strong>
+Accurately: that the conflict sits in one word, not in the rules. And that a formal model can change what counts as a solution.</p>
+<p><strong>N14. Why this supervisor?</strong>
+Prof. João Ferreira supervised the project. Keep this answer factual, and name what he contributed.</p>
+<p><strong>N15. How much of the work is yours?</strong>
+The model, the mechanism, the code, and the analysis are mine. Use of AI tools is declared in the thesis (AI declaration), with the links. Say this plainly.</p>
+<p><strong>N16. Can the law change the answer?</strong>
+Yes. If the authority rejects Reading II, the mechanism fails. If the authority confirms the broad reading, Corollary 1.2 stands. The model shows exactly which assumption each result depends on.</p>
+<p><strong>N17. Why not ask a lawyer?</strong>
+We do not give a legal opinion. The thesis states its legal reading, cites its sources, and asks the authorities. That is the honest position.</p>
+<hr />
 <p><em>Pages refer to the thesis and the code repository. Full derivations are in the viva book, Part B.</em></p></body></html>
