@@ -4,7 +4,7 @@ Written by Claude (Haiku 5.5) on 13 Dec 2026, on top of Nordlys's branch
 `agent/nordlys/plain-story-script`. Read this first, then the sheet.
 
 ## What is here
-- `PLAIN_QA_SHEET.md`: 57 questions in eight groups (A why, B data, C model and
+- `PLAIN_QA_SHEET.md`: about 112 questions in fourteen groups (A to N, including DSR, literature, competitors, propositions, code, and general defence questions) (A why, B data, C model and
   propositions, D laws, E literature, F code, G audit and fixes, H hard
   questions). One answer each: short answer, then the limit, then the thesis
   section.
