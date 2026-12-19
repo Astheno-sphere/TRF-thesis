@@ -45,3 +45,10 @@ Written by Claude (Haiku 5.5) on 13 Dec 2026, on top of Nordlys's branch
    sheet's register, and Claude corrects.
 2. Check the Synthea figures and the test count against the source.
 3. Merge only after Arshad has read the sheet.
+
+## Update, 20 Dec 2026
+- Added section O (opening script, two minutes, then the live record), P (how the work was done, truth, AI, drift, hallucination, for Björn), Q (cryptography for Joel, 20 questions), R (rivals and DSR, deeper), S (general defence). The sheet now has about 167 numbered questions.
+- Q16 was first written as "not addressed". Checked against the thesis: quantum is addressed (ciphertext deletion, Ch. 4; certified deletion, Ch. 2 and 6). Corrected.
+- The thesis's use-of-AI statement is in the submission front matter. Section P quotes its scope, not its full wording.
+- Still open before the defence: the AI declaration sign-off and the Lovdata check of section 17, as listed in the audit notes. Confirm both with the coordinator and against the text.
+- Nothing in these files has been published to the public deck. The deck is public, so edits there need the author's yes.

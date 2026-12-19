@@ -32,6 +32,25 @@ Same claims, same numbers, same thesis sections as the deck and the story script
 - <strong>Commitment</strong>: a seal that proves what the <span class="model">payload</span> was, without showing it.
 - <strong>Verifiable</strong>: the word the law never defines. The whole thesis turns on it.</p>
 <hr />
+<h2 class="sec">O. Opening script: set the understanding in two minutes, then show it</h2>
+<p>Read this slowly. About <span class="num">2</span> minutes. Then go straight to the live record.</p>
+<p><strong>Hook (10 seconds).</strong>
+"Good morning. I would like you to hold one question for the next fifteen minutes: can a record be kept and deleted at the same time? By the end, I will show you one record doing exactly that, here, on this screen."</p>
+<p><strong>Invite the panel (15 seconds).</strong>
+"Please stop me if a word is unclear. There is a glossary card on your seat. Nobody is expected to know the law before we start."</p>
+<p><strong>The landscape, in three boxes (40 seconds).</strong>
+"Three rules touch the same record. First, the access log must be kept for at least a year (EHDS, <span class="law">Article <span class="num">73</span></span>). Second, when the patient asks, the personal content must be erased (<span class="law">GDPR</span>, <span class="law">Article <span class="num">17</span></span>). Third, the research log must be deleted six months after the permit ends (EHDS, <span class="law">Article <span class="num">68</span>(12</span>)). Each rule is reasonable alone. Together, on one record, they can contradict each other."</p>
+<p><strong>Why it matters (30 seconds).</strong>
+"Health data moves across borders under the European Health Data Space. From March <span class="num">2029,</span> the first priority categories must flow across the EU. Every access leaves a log. Every log has a deadline. Nobody has shown, in a formal model, how the three rules fit together."</p>
+<p><strong>Why now (15 seconds).</strong>
+"The implementing acts are due on <span class="num">26</span> March <span class="num">2027</span>. The design choices are still open. This is the moment when a design can still be chosen, rather than patched later."</p>
+<p><strong>The claim, in one sentence (10 seconds).</strong>
+"The conflict does not come from the laws. It comes from one word, verifiable. Read it one way and the rules cannot all hold. Read it another way and they can. I will show both readings on one record."</p>
+<p><strong>Transition (5 seconds).</strong>
+"Here is record three. In the next fifteen minutes, we will watch it, month by month, under both readings."</p>
+<p><strong>If the panel looks lost:</strong> say "Three rules, one record, one word." Then go to the live record. Do not add more law.</p>
+<hr />
+<hr />
 <h2 class="sec">A. Why this topic</h2>
 <p class="q"><strong>A1. What is your thesis in one sentence?</strong>
 Three European rules can meet on one audit record and conflict. The conflict comes from how we read the word "verifiable". If we read it as "accountable", a design exists that meets all three rules.
@@ -460,5 +479,159 @@ The model, the mechanism, the code, and the analysis are mine. Use of AI tools i
 Yes. If the authority rejects Reading II, the mechanism fails. If the authority confirms the broad reading, Corollary 1.2 stands. The model shows exactly which assumption each result depends on.</p>
 <p><strong>N17. Why not ask a lawyer?</strong>
 We do not give a legal opinion. The thesis states its legal reading, cites its sources, and asks the authorities. That is the honest position.</p>
+<hr />
+<hr />
+<h2 class="sec">P. How the work was done: method, truth, and AI (for Björn)</h2>
+<p><strong>P1. How did you actually code this? What was the thought process?</strong>
+Specification first, code second. I wrote the formal model in words and symbols, then coded the checks so that each check mirrors one rule. Then I attacked the code: exhaustive search over every pattern of readable months, a separate Z3 solver check over all parameter values in the stated bounds, tamper tests on the log, and two independent review passes recorded in CODE_REVIEW.md. Each finding was verified against the code before it was accepted.
+<em>Limit: the code shows the model is implemented. It does not show the law says what the model assumes.</em> Thesis: Ch. 5, CODE_REVIEW.md.</p>
+<p><strong>P2. Who wrote the code?</strong>
+Claude, an AI model, drafted much of the Python under my direction. I specified the behaviour, checked each function against the model, reran every result, and I answer for the whole. The thesis declares this in its AI assistance statement.
+Thesis: Use of AI assistance (submission front matter).</p>
+<p><strong>P3. How do you know the AI is telling the truth?</strong>
+We do not treat the AI as a source of truth. Three rules applied:
+- Every legal quotation was checked against a primary source (EUR-Lex for the Regulation, the Helsedirektoratet privacy notice for the Norwegian log), not against the AI's memory.
+- Every number in the thesis is regenerated by code. If the code and the text disagree, the code is right, and the text is fixed. The code review found stale numbers and fixed them.
+- Every claim that rests on a single source, or a preprint, is labelled as such in the bibliography.
+<em>Limit: a check against a source is only as good as the source. Where a source is a preprint, or the authority has not answered, the thesis says so.</em></p>
+<p><strong>P4. What is hallucination, and how did you guard against it?</strong>
+A hallucination is a confident output that is not supported by any source. In this project, the risk was a made-up citation or a made-up legal reading. The guard was verification at source: each reference was checked, and the bibliography flags entries whose full source was not retrieved directly. Where I could not verify, I wrote it as unverified, not as fact.</p>
+<p><strong>P5. What is drift? Did it happen here?</strong>
+Drift is when documents or code slowly stop matching each other. It happened. The code review found a README with a wrong reference value, tests cited in the thesis that were not in the repository, and a checker that exited with success on failure. Each was found by comparing artefacts, and each was fixed and recorded. The version register and the change trail exist to catch drift.</p>
+<p><strong>P6. What is the difference between accuracy, validity, and reliability?</strong>
+- Accuracy: the output matches the fact or the number. Example: 95 violations reproduce on rerun.
+- Validity: the measure or design captures what it claims to capture. Example: does "verifiable" mean readable, or accountable? That is a validity question, and the thesis argues it openly.
+- Reliability: the result repeats under the same conditions. Example: a fixed seed, byte-identical reruns.
+Thesis: Ch. 3.7.</p>
+<p><strong>P7. Concepts of truth: what kind of truth is a proof?</strong>
+A proof is true relative to its assumptions. Propositions 1 to 3 are true given the stated model and the stated reading. They say nothing about whether the reading is the law. That is why Proposition 4 is argued from a stated premise, and why the thesis labels the interpretive steps as interpretive.</p>
+<p><strong>P8. Is a model a description of reality, or a tool?</strong>
+Both, and the thesis is explicit about which claim is which. The model describes what follows from the rules as written and the stated reading. It is a tool for showing where the rules conflict. It is not a claim about how hospitals behave.</p>
+<p><strong>P9. Correspondence, coherence, pragmatism: which one is your standard?</strong>
+Correspondence for the legal text: the quotations match the source. Coherence for the model: the propositions follow from the definitions and the checks agree. Pragmatism for the design: the mechanism does what the model says, and the code shows it. I would call the thesis mainly coherent and checked, not correspondent in every legal point. The unresolved legal points are the honest gap.</p>
+<p><strong>P10. How do you make sure the work is defensible as research?</strong>
+Five habits: state the assumptions before the results; separate proofs from arguments; reproduce every number from code; list the limits before the examiner does; send the interpretive questions to the authorities. The red-team review simulated seven critics, and each attack and its answer is recorded.
+Thesis: Ch. 3, RED_TEAM.md.</p>
+<p><strong>P11. Why did you use AI at all, if it can be wrong?</strong>
+Because the work is large and checking is cheap when the sources are primary. The AI sped up reading, drafting, and code. The checks against sources, the reruns, and the reviews are what make the output defensible. The thesis says where AI was used, and which parts are the author's decisions.</p>
+<p><strong>P12. Who is responsible for a wrong claim in the thesis?</strong>
+I am. The declaration says the author is answerable for the whole. If the panel finds an error, the right answer is: which claim, what the source says, and the fix.</p>
+<p><strong>P13. What would make you change your mind about the thesis?</strong>
+A regulator rejecting Reading II, or a real log showing that the integrity check fails. The thesis names those two failure points.</p>
+<p><strong>P14. What is the falsifiable part of your claim?</strong>
+The integrity check on the log and the commitment. If the log is broken or the commitment fails, the record stops being verifiable under Reading II. The tamper tests check this, and all three are detected.</p>
+<p><strong>P15. What is your research method, in one sentence?</strong>
+Design Science Research: build a formal model and a mechanism, check them in code and proof, state the limits, and send the legal questions to the authorities.</p>
+<hr />
+<h2 class="sec">Q. Cryptography, in plain words (for Joel)</h2>
+<p><strong>Q1. What is the envelope encryption, step by step?</strong>
+Each payload gets its own random 256-bit data key. The payload is encrypted with that key using AES-256-GCM. The data key is wrapped (encrypted) with a second key. To erase, destroy the data key. The ciphertext without the key is unreadable.
+Thesis: crypto_envelope.py; B4.1.</p>
+<p><strong>Q2. Why AES-256-GCM?</strong>
+It is an authenticated encryption scheme: it both hides the payload and detects tampering. It is a standard, widely reviewed scheme. I used it, I did not invent it.</p>
+<p><strong>Q3. What is the nonce, and what goes wrong if it repeats?</strong>
+A nonce is a number used once per encryption. With GCM, reusing a nonce under the same key is a serious failure: it can leak information and break authentication. Each encryption in the code uses a fresh random nonce.
+<em>Limit: the code is a demonstration, not a production key-management system.</em></p>
+<p><strong>Q4. What is the associated data, and why bind the record ID?</strong>
+Associated data is information that is authenticated but not encrypted. The code binds the record ID to the ciphertext. So a ciphertext cannot be moved to another record without detection.</p>
+<p><strong>Q5. What is a commitment, and why salt it?</strong>
+A commitment is a hash-based seal over the payload. It is hiding (it does not reveal the payload) and binding (it cannot be opened to a different payload). The salt is random data added before hashing, so that a guessable payload cannot be matched by brute force.
+Thesis: B4.2.</p>
+<p><strong>Q6. Is your commitment really hiding? Where do salts come from?</strong>
+Hiding relies on the salt being secret and random and on the hash being one-way. Salts come from a cryptographic random source, one per record. If the salt is destroyed with the payload, the commitment stays but reveals nothing.
+<em>Limit: a commitment over a low-entropy payload with a known salt can still be attacked. That is why the salt is destroyed on erasure.</em></p>
+<p><strong>Q7. What is a Merkle tree, and what does an inclusion proof show?</strong>
+A Merkle tree hashes entries pairwise up to a single root. An inclusion proof shows that an entry is under a given root, using about log2(n) hashes. It shows membership, not the content, and it does not show that the whole log was not rewritten.
+Thesis: B4.3.</p>
+<p><strong>Q8. Why is a Merkle log not enough to stop a rewrite?</strong>
+Because the root must be published outside the operator's control. Without a published root, the operator can build a new tree that is internally consistent. Consistency proofs between published roots would detect this. The thesis specifies that and does not build it.
+Thesis: Ch. 5.7, Ch. 6.1.</p>
+<p><strong>Q9. What is the difference between a consistency proof and an inclusion proof?</strong>
+An inclusion proof: this entry is in the log under this root. A consistency proof: the log under the newer root extends the log under the older root, with no rewrite. Both are needed to detect rewriting.</p>
+<p><strong>Q10. Why is this not the same as a blockchain?</strong>
+A blockchain keeps every entry forever by design and replicates it. Our log holds no personal payload and no key material. The log stores accessor fields, commitments, and invalidation entries. Nothing in it needs deleting.</p>
+<p><strong>Q11. Why not redactable signatures or chameleon hashes?</strong>
+They let an editor change a record while keeping a valid signature. That weakens the binding: someone holding the trapdoor can rewrite history. The thesis keeps the log append-only and keeps erasable content out of it entirely.
+Thesis: §2.4, Table 2.1.</p>
+<p><strong>Q12. What is key destruction, and can you prove it?</strong>
+Key destruction means the key material is overwritten or removed. You cannot prove a key was destroyed by looking at software, because copies may exist in memory, swap, or backups. The thesis states this as attested, not proved, and recommends a hardware security module for key custody.
+Thesis: §4.9, B4.7.</p>
+<p><strong>Q13. What about backups? Does a backup keep the key?</strong>
+That is the hard case. A backup that contains a wrapped data key, but not the wrapping key, is unreadable. A backup that contains the wrapping key may still open the payload. The design requires that wrapping keys are not copied into backups, or are destroyed on the same trigger. This is an operational requirement, not a proved one.
+Thesis: B4.7.</p>
+<p><strong>Q14. What is an HSM, and what does it give you?</strong>
+A hardware security module holds keys in a tamper-resistant device and can be configured to refuse export and to log destruction events. It gives strong custody assurance. It does not, alone, give a proof that a key was destroyed.</p>
+<p><strong>Q15. What is crypto-shredding, and how is your design different?</strong>
+Crypto-shredding deletes a per-subject key so the data becomes unreadable. Our design uses that idea for the payload. The difference: we add the audit log that survives the erasure, the invalidation entry with its legal ground, and a formal model that decides when the rules can be met.
+Thesis: §2.4, B6.2.</p>
+<p><strong>Q16. Is the design post-quantum?</strong>
+Partly, and the thesis says where. Deleting the ciphertext, not just the key, removes the exposure a retained ciphertext would carry to future cryptanalysis, quantum capability included. The thesis also cites quantum encryption with certified deletion (Broadbent and Islam, 2020) and a classical proof-of-secure-erasure line (Bursuc et al., 2024). Those are the boundary where a deletion could be proven rather than attested.
+<em>Limit: the thesis does not analyse quantum attacks on the chosen primitives. Do not claim more.</em> Thesis: Ch. 4 (ciphertext step), Ch. 2 (third strand), Ch. 6.3, Ch. 7.5.</p>
+<p><strong>Q17. What is your threat model?</strong>
+The adversary is an operator who wants to keep erased data or rewrite the log. The mechanism protects against reading the payload after destruction, and it detects divergence between a record and its log. It does not protect against a fully rewritten log, without published roots, and it does not protect against copies made before destruction.</p>
+<p><strong>Q18. What does a zero-knowledge proof add, and why is it not used?</strong>
+A zero-knowledge proof can show a statement is true without revealing the underlying data. It would be useful for proving completeness of invalidation. The thesis found it unnecessary for the core mechanism and places it in future work.
+Thesis: §3.2, §7.5.</p>
+<p><strong>Q19. What is an accumulator, and why is it only specified?</strong>
+A dynamic accumulator represents a set compactly and supports proofs of membership and revocation. The thesis names it for the revocation step and does not build it. It needs a trusted manager, and building it would be a separate project.
+Thesis: Ch. 2.4, Ch. 6.1.</p>
+<p><strong>Q20. What is the failure mode you are most worried about?</strong>
+Someone keeping a copy of the key, or an operator rewriting the log without published roots. Both are named as limits, and both are addressed in the operational requirements.</p>
+<hr />
+<h2 class="sec">R. Rival designs and the DSR, deeper (for the panel)</h2>
+<p><strong>R1. Explain each rival in one sentence, then say why it fails.</strong>
+- Do nothing, rely on Article 17(3)(b): the exemption covers only what is necessary, and Article 68(12) has none.
+- Anonymise: accountability needs identifiable logs.
+- Pseudonymise: still personal data (Recital 26).
+- Delete the entry and log the deletion: breaks the floor, because there is no commitment to show what was deleted. We concede it is close for cross-border records.
+- Keep recoverable copies (DePaul): the ceiling forbids keyed copies.
+- Move the logs at permit closure: meets the ceiling, not the right (Proposition 4).
+Thesis: §4.10.</p>
+<p><strong>R2. Why not just use KONFIDO's blockchain?</strong>
+Because it treats immutability as a feature, and our problem is that immutability conflicts with erasure. It also depends on trusted hardware. Our design is software only and keeps personal data off the log.</p>
+<p><strong>R3. Why not ZK-EHR, which is a more recent paper?</strong>
+ZK-EHR checks access without revealing identity, across institutions. That addresses access control. It does not address the retention conflict, which is the question here.</p>
+<p><strong>R4. Is your work just a new framing of known ideas?</strong>
+Partly, and the thesis says so. The primitives are standard. The contribution is the formal characterisation of the three-rule conflict and the reading of verifiability that decides it. Proposition 1 rules out a class of designs, so the framing has consequences.</p>
+<p><strong>R5. What does a DSR evaluation prove, and what does it not?</strong>
+It shows the artefact works against the stated objectives, in the stated environment, on the stated instances. It does not show that anyone uses it, that it is cheap, or that it is accepted by authorities.
+Thesis: §3.7, §6.6.</p>
+<p><strong>R6. What is the artefact in DSR terms?</strong>
+The TRF model, the two readings, the propositions, the mechanism specification, and the executable checker. These are the constructs, the model, and the instantiation. The thesis claims two of Hevner's four levels.</p>
+<p><strong>R7. Why was the research question built this way?</strong>
+It asks how the three rules can be reconciled, which is a design question, not a yes-or-no question. The sub-questions ask where the conflict is, whether a mechanism satisfies all three, and how it fits Norway.
+Thesis: §1.3.</p>
+<p><strong>R8. Why is the literature review a narrative review, not systematic?</strong>
+Because the question is about a gap in design, not about a population of trials. A systematic sweep would have been the wrong tool. The thesis states the review's type, its search rounds, and offers a prospective Boolean protocol for a systematic test.
+Thesis: Ch. 2.1, Appendix B.</p>
+<p><strong>R9. Which literature is strongest, and which is weakest?</strong>
+Strongest: the legal texts and the cryptographic primitives (NIST, Certificate Transparency). Weakest: the preprints and industry sources, which the thesis uses only to show where the work sits.
+Thesis: Table 2.1.</p>
+<p><strong>R10. Why cite Feng et al. (2023)?</strong>
+They show that legal compliance can be checked by satisfiability with temporal logic. That is the method family we belong to. Our contribution is the specific conflict and the verifiability parameter.</p>
+<hr />
+<h2 class="sec">S. More general defence questions</h2>
+<p><strong>S1. What is the one result you want the panel to remember?</strong>
+The conflict depends on one reading of "verifiable". Under the readable reading, 95 violations on 200 synthetic records. Under the accountable reading, 0.</p>
+<p><strong>S2. What is the practical use of this?</strong>
+A design choice for the implementing acts and for Norway's access bodies. It tells them which records need invalidation, when, and what the auditor can still check afterwards.</p>
+<p><strong>S3. Who would use it?</strong>
+Operators of National Contact Points, operators of Secure Processing Environments, Helsedataservice, and the authorities who write the implementing acts. The thesis does not claim adoption.</p>
+<p><strong>S4. What does it cost?</strong>
+Per-record key management. The thesis argues this is bounded and auditable but does not quantify it.
+Thesis: §3.7, fifth limitation.</p>
+<p><strong>S5. Why should the examiners believe the numbers?</strong>
+The numbers reproduce from code with a fixed seed. Two review passes and a red-team review checked the code and the text. The code is public.</p>
+<p><strong>S6. What if the authority rejects your reading?</strong>
+Then the mechanism does not satisfy the rules as the authority reads them, and the thesis says so. The model shows which assumption each result depends on, so the disagreement is specific, not general.</p>
+<p><strong>S7. What is the difference between your claim and your evidence?</strong>
+The claim is that the design is feasible in the model and checkable in code. The evidence is proofs, executable checks on 200 synthetic records, and the Z3 check. The evidence does not show legal acceptance or deployment.</p>
+<p><strong>S8. How would you test this in the real world?</strong>
+Run the mechanism in a sandbox at one National Contact Point or one Secure Processing Environment, with the authority's agreement, and measure the key-management cost and the audit outcomes.
+Thesis: §7.5.</p>
+<p><strong>S9. Is there any risk to patients in your design?</strong>
+The residue remains pseudonymised personal data, and the design keeps accessor fields. The thesis states this residue and its risk as a limit, not as a solved problem.</p>
+<p><strong>S10. Why do you say "tri-lateral"?</strong>
+Because three obligations act on the same record: the floor, the erasure right, and the ceiling. "Tri-lateral" names those three.</p>
 <hr />
 <p><em>Pages refer to the thesis and the code repository. Full derivations are in the viva book, Part B.</em></p></body></html>
