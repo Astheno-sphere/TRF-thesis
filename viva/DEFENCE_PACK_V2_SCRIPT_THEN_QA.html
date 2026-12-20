@@ -1,0 +1,763 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Defence pack v2 — script first, then questions</title><style>*{box-sizing:border-box}body{font-family:Georgia,serif;max-width:900px;margin:0 auto;padding:24px 18px 60px;color:#1f2937;line-height:1.6;background:#fff}
+h1{font-size:26px;margin:0 0 4px}h2{font-size:19px;margin:28px 0 6px;border-top:2px solid #111;padding-top:14px}
+.sub{color:#6b7280;font-size:14px}.legend{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 20px}
+.legend span{padding:4px 10px;border-radius:20px;font-size:13px;font-weight:700}
+.say{font-size:17px;line-height:1.7;background:#fafaf9;border-left:4px solid #111;padding:12px 14px}
+.claim{color:#1d4ed8;font-weight:700;background:#dbeafe;padding:0 3px;border-radius:3px}
+.num{color:#92400e;font-weight:700;background:#fef3c7;padding:0 3px;border-radius:3px}
+.law{color:#6b21a8;font-weight:700;background:#ede9fe;padding:0 3px;border-radius:3px}
+.mod{color:#0f766e;font-weight:700;background:#ccfbf1;padding:0 3px;border-radius:3px}
+.lim{color:#b91c1c;font-weight:700;background:#fee2e2;padding:0 3px;border-radius:3px}
+.act{color:#166534;font-weight:700;background:#dcfce7;padding:0 3px;border-radius:3px}
+.meta{font-size:14px;color:#4b5563}@media print{body{padding:0}.slide{break-inside:avoid}}
+
+ .qa-wrap{font-family:Montserrat,system-ui,Segoe UI,Arial,sans-serif;max-width:860px;margin:32px auto;padding:0 20px;color:#2b2b2b;line-height:1.55;font-size:16px}
+.qa-wrap h1{font-size:26px;color:#2b2b2b;border-bottom:3px solid #d9a441;padding-bottom:8px}
+h2.qa-sec{font-size:20px;color:#2b2b2b;margin-top:34px;border-left:6px solid #d9a441;padding-left:10px}
+.qa-wrap p{margin:8px 0}
+.qa-q{color:#1f5fa8;font-size:16.5px;margin-top:18px}
+.qa-q strong{color:#1f5fa8}
+.qa-limit{color:#b3261e;background:#fdecea;padding:6px 10px;border-radius:6px}
+.qa-pointer{color:#1e7d4f;font-size:14.5px}
+.qa-note{color:#555;font-style:italic}
+.qa-num{color:#b26a00;font-weight:600}
+.qa-law{color:#6a3fb5;font-weight:600}
+.qa-model{color:#0f7b80;font-weight:600}
+.qa-wrap hr{border:0;border-top:1px solid #ddd;margin:26px 0}
+.qa-legend{display:flex;flex-wrap:wrap;gap:12px;font-size:13px;margin:10px 0 22px;padding:10px;background:#faf7f0;border-radius:8px}
+.qa-legend span{padding:2px 8px;border-radius:4px}
+.qa-wrap code{background:#f1f1f1;padding:1px 4px;border-radius:3px}
+
+.part{font-size:28px;margin:40px 0 8px;border-bottom:4px solid #111;padding-bottom:8px}</style></head><body><h1 class="part">Part 1 · Your script (slides 1–17)</h1>
+<h1>Plain-English story script — colour-coded</h1>
+<p class="sub">Same claims, numbers and thesis sections as your deck. Short sentences, defined terms, no idioms — for João, Joel and students listening. Story line: <span class="claim">One record. Two duties. One word decides.</span></p>
+<div class="legend"><span class="claim">BLUE = claim to land</span><span class="num">AMBER = number / month / record</span><span class="law">VIOLET = law / rule</span><span class="mod">TEAL = model word</span><span class="lim">RED = limit — say it</span><span class="act">GREEN = do / point</span></div>
+<div class="slide"><h2>Slide 1 · Cover (20 s)</h2><p class="say">"Good morning. My thesis is about <span class="num">one audit record</span>.<br>
+The <span class="law">law</span> says: keep this record. The <span class="law">law</span> also says: delete this record.<br>
+<span class="claim">One record, two duties.</span> I will show that <span class="claim">these two duties can work together</span>."</p></div>
+<div class="slide"><h2>Slide 2 · Promise (45 s)</h2><p class="say">&quot;First, the story in three steps.<br>
+Step one: three European rules meet on one record, and they conflict.<br>
+Step two: I find the one assumption that creates the conflict.<br>
+Step three: I show a design that removes the conflict.<br>
+My main claim is simple: <span class="claim">the impossibility comes from one word — &#x27;verifiable&#x27; — not from the rules themselves</span>.<br>
+And you can check everything in my app. <span class="claim">You do not need to trust me</span>.&quot;</p></div>
+<div class="slide"><h2>Slide 3 · Record (50 s)</h2><p class="say">&quot;Let me start with a real example. A patient lives in Molde. She becomes ill in Helsinki.<br>
+A Finnish doctor asks for her patient summary. Norway sends the summary.<br>
+And Norway writes one line in an audit log. This line says: who asked, when, why, and what was asked.<br>
+Please note: my thesis is about this log line. <span class="claim">Not about the medical record</span>.<br>
+The gold part is accountability: who acted, and when.<br>
+The rose part is personal: the link to the patient, and what was accessed.<br>
+This is <span class="num">record 3</span>. We will see it again, live.&quot;</p></div>
+<div class="slide"><h2>Slide 4 · Strip (60 s)</h2><p class="say">&quot;Now I put the rules on a timeline. I count in months.<br>
+The record is created in <span class="num">month 11</span>.<br>
+Rule one, the <span class="mod">floor</span>: keep the record <span class="mod">verifiable</span> until <span class="num">month 131</span>.<br>
+Rule two, erasure: the patient asks in <span class="num">month 115</span>. The controller has <span class="num">one month</span>. So from <span class="num">month 116</span>, her data must be gone.<br>
+Now the problem is clear. From <span class="num">month 116</span> to <span class="num">month 131</span>, the data must be <span class="mod">readable</span>, and also gone. <span class="claim">Both at the same time</span>. This red part is the conflict.<br>
+<span class="lim">One honest note</span>: <span class="num">ten years</span> is an illustrative <span class="mod">floor</span> in my run. In the Norwegian pilot, <span class="law">Helsedirektoratet</span> set <span class="num">six years</span>. It is a policy decision, with <span class="lim">no statutory basis identified</span>, <span class="law">Appendix D</span>.<br>
+The lesson is: a conflict happens when the deadline falls inside the retention window.&quot;</p></div>
+<div class="slide"><h2>Slide 5 · Research (55 s)</h2><p class="say">&quot;The second example is stronger, because nobody asks for anything.<br>
+A researcher works in a <span class="law">Secure Processing Environment</span>. This is a controlled room for approved research. Every access is logged.<br>
+This is <span class="num">record 100</span>, created in <span class="num">month 7</span>. The permit ends in <span class="num">month 10</span>.<br>
+<span class="law">Article 68(12)</span> says: delete the data within <span class="num">six months</span>. So, by <span class="num">month 16</span>.<br>
+But <span class="law">Article 73</span> says: keep the access log for at least <span class="num">one year</span>. So, until <span class="num">month 19</span>.<br>
+Months <span class="num">16</span> to <span class="num">19</span> conflict. And nobody asked for erasure. <span class="claim">One regulation conflicts with itself</span>.<br>
+This result needs the <span class="lim">broad reading</span> of <span class="law">Article 68(12)</span>, <span class="lim">for logs kept at patient level</span>.<br>
+The <span class="law">implementing acts</span> are due <span class="num">26 March 2027</span>. The rules apply from <span class="num">26 March 2029</span>. <span class="claim">That is why this question matters now</span>.&quot;</p></div>
+<div class="slide"><h2>Slide 6 · Fixes (55 s)</h2><p class="say">&quot;You may think: there is an easy fix. I tested four easy fixes. <span class="claim">Each one breaks a rule</span>.<br>
+Delete the record: the audit chain breaks.<br>
+Keep it whole: the <span class="law">erasure right</span> is not met.<br>
+Pseudonymise it: this can be reversed, so it is still personal data, <span class="law">Recital 26</span>.<br>
+Move the log to another place: this meets the <span class="mod">ceiling</span>, but not the <span class="law">erasure right</span>, because the right follows the data. This is <span class="mod">Proposition 4</span>, and it <span class="lim">rests on a legal premise</span>. <span class="lim">I state this openly</span>.<br>
+Every append-only log has the same wall, also a blockchain: <span class="claim">you cannot delete from it</span>.<br>
+But the law gives a way out. <span class="law">Article 17(3)(b)</span>: retention is exempt from erasure only as far as necessary.<br>
+So my question becomes: what does the <span class="mod">floor</span> really need to keep?&quot;</p></div>
+<div class="slide"><h2>Slide 7 · Model (55 s)</h2><p class="say">&quot;To answer, I build a small model. I need only one variable.<br>
+Alpha means: in this month, can we still read the <span class="mod">payload</span>? Yes is 1. No is 0.<br>
+<span class="mod">C1</span>, the <span class="mod">floor</span>: the record must be <span class="mod">verifiable</span> in its window.<br>
+<span class="mod">C2</span>, erasure: after the deadline, <span class="mod">alpha</span> must be 0.<br>
+<span class="mod">C3</span>, the <span class="mod">ceiling</span>: <span class="num">six months</span> after the permit ends, <span class="mod">alpha</span> must be 0, for research logs, on the <span class="lim">broad reading</span>.<br>
+Now, please look carefully. <span class="mod">C1</span> speaks about V, <span class="mod">verifiable</span>. <span class="mod">C2</span> and <span class="mod">C3</span> speak about <span class="mod">alpha</span>, <span class="mod">readable</span>.<br>
+So everything depends on one relation: how does V relate to <span class="mod">alpha</span>? <span class="claim">The law does not say</span>.&quot;</p></div>
+<div class="slide"><h2>Slide 8 · Word (50 s)</h2><p class="say">&quot;So the whole problem is one word: <span class="mod">verifiable</span>. The law never defines it.<br>
+I study two meanings.<br>
+Meaning one: <span class="mod">verifiable</span> means <span class="mod">readable</span>. No law says this. But the reference software works like this: it stores every message whole, and never deletes.<br>
+Meaning two: <span class="mod">verifiable</span> means <span class="mod">accountable</span>. Three conditions. One: who acted and when stays intact. Two: a binding <span class="mod">commitment</span> to the <span class="mod">payload</span> survives. Three: every loss of readability is logged.<br>
+The difference is simple. In meaning one, an erased <span class="mod">payload</span> is a broken record. In meaning two, <span class="claim">it is the record of a lawful erasure</span>.&quot;</p></div>
+<div class="slide"><h2>Slide 9 · Result (70 s, slow down)</h2><p class="say"><span class="act">[Connect: this slide answers slide 8. Point: title first.]</span><br>
+"Slide 8 gave us <span class="claim">two meanings of one word</span>. This slide tests both meanings on the same record, <span class="num">record 3</span>."<br>
+<span class="act">[Point: Proposition 1 box. Then point: month 116.]</span><br>
+"First test. Meaning one: <span class="mod">verifiable means readable</span>.<br>
+In <span class="num">month 116</span>, erasure says: <span class="mod">alpha must be 0</span>. The <span class="mod">floor</span> says: the record must stay <span class="mod">verifiable</span> until <span class="num">month 131</span>. Under meaning one, verifiable means <span class="mod">alpha must be 1</span>.<br>
+So <span class="claim">alpha must be 0 and 1 in the same month. Impossible.</span> This is <span class="mod">Proposition 1</span>."<br>
+<span class="act">[Pause. Point: Proposition 2 box.]</span><br>
+"Second test. <span class="claim">Same record. Same months. Only the meaning changes.</span><br>
+Meaning two: <span class="mod">verifiable means accountable</span>.<br>
+In <span class="num">month 116</span>, we invalidate the <span class="mod">payload</span>. Alpha becomes 0, so erasure is met. The accessor fields, the <span class="mod">commitment</span> and the <span class="mod">invalidation entry</span> stay, so the record is still verifiable until <span class="num">month 131</span>.<br>
+<span class="claim">No contradiction.</span> This is <span class="mod">Proposition 2</span>: <span class="claim">in the model, under Reading II, every record, every request pattern and every floor is feasible</span>."<br>
+<span class="act">[Point: witness formula at the bottom.]</span><br>
+"And the proof gives a recipe: <span class="claim">invalidate at the earliest deadline</span>. That recipe becomes the mechanism on the next slide."<br>
+<span class="act">[Point: title again. Slow.]</span><br>
+"So remember one sentence: <span class="claim">the impossibility comes from one word, not from the obligations</span>."</p></div>
+<div class="slide"><h2>Slide 10 · Mechanism (70 s)</h2><p class="say">"The proof also tells me what to build. There are three parts: <span class="claim">write, invalidate, log</span>. Follow the <span class="act">green line</span>."<br>
+<span class="act">[Point: left side — write.]</span><br>
+"Part one, write. We split the record: accessor fields here, patient link here.<br>
+We encrypt the <span class="mod">payload</span> with its own key.<br>
+A salted <span class="mod">commitment</span> binds it. It proves which payload belonged to the record, without revealing it.<br>
+The accessor fields and the commitment go into a <span class="mod">Merkle log</span>. This is the same idea as Certificate Transparency on the web."<br>
+<span class="act">[Point: triggers, centre.]</span><br>
+"Part two, invalidate. A trigger arrives: an <span class="law">erasure request</span>, the end of a permit, or the controller's own period. <span class="claim">Whichever comes first</span>.<br>
+Then we destroy the key, and delete the ciphertext and the salt. The key is important, because <span class="lim">backups cannot all be deleted at once</span>. Without the key, they are unreadable."<br>
+<span class="act">[Point: registry and log, right side.]</span><br>
+"Part three, log. Finally, we write the <span class="mod">invalidation entry</span> into the registry and the log.<br>
+The key idea: <span class="claim">the log never holds what erasure must reach. So the log never needs rewriting.</span>"</p></div>
+<div class="slide"><h2>Slide 11 · Audit (55 s)</h2><p class="say">&quot;Now imagine an auditor. She arrives after the erasure. What can she check?<br>
+Four things. The accessor fields are intact. The <span class="mod">commitment</span> is present. The <span class="mod">invalidation entry</span> is there, with month, legal ground, and who authorised it. And the inclusion proofs check against the root.<br>
+One thing needs trust: that the key is really gone. This is <span class="lim">attested, not proved</span>. For example, by a hardware security module.<br>
+Also, to catch a rewrite of the whole log, roots must be published outside the operator&#x27;s control, with consistency proofs. This is <span class="lim">specified, not built</span>.<br>
+So, <span class="mod">verifiable</span> means: <span class="claim">we can verify the record of the erasure. Not the erasure itself</span>.&quot;</p></div>
+<div class="slide"><h2>Slide 12 · Evidence (65 s)</h2><p class="say">&quot;Now the evidence. Records 3 and <span class="num">100</span> are two of <span class="num">200 records</span>.<br>
+<span class="num">100</span> cross-border records, ten-year <span class="mod">floor</span>. <span class="num">100</span> research logs, one-year <span class="mod">floor</span>.<br>
+Under meaning one: <span class="num">90 records</span> violate. <span class="num">95 violations</span> in total. And <span class="num">39 of 78</span> research logs with no request still collide, on the <span class="lim">broad reading</span>.<br>
+Under meaning two: <span class="num">138 invalidations</span>, and <span class="num">zero violations</span>.<br>
+Please note: these counts come from my generator. They are <span class="lim">not real frequencies in Norway</span>.<br>
+I also checked the checker, in three separate ways: <span class="mod">exhaustive search</span>, a <span class="mod">Z3</span> solver, <span class="num">9 of 9</span> checks, and <span class="mod">Synthea</span> <span class="mod">payload</span>s. <span class="mod">Synthea</span> changed every <span class="mod">commitment</span>, and no count.<br>
+In short: this shows my code implements my model. It is <span class="lim">not independent proof</span>.&quot;</p></div>
+<div class="slide"><h2>Slide 13 · Demo (75 s)</h2><p class="say">&quot;<span class="act">Let me show you</span>, in two steps.<br>
+First, <span class="num">record 3</span>, <span class="num">month 116</span>. Under meaning one, the conflict. Under meaning two, the invalidation.<br>
+Second, the <span class="mod">claim ledger</span>. It recomputes every number now: <span class="num">90</span>, <span class="num">95</span>, <span class="num">39</span>, <span class="num">138</span>, 0. <span class="claim">Each number matches the thesis</span>.&quot;</p></div>
+<div class="slide"><h2>Slide 14 · Limits (50 s)</h2><p class="say">&quot;Now the limits. I state them before you ask.<br>
+<span class="lim">No deployment. Synthetic data. Informal proofs.</span> Key destruction is <span class="lim">attested, not proved</span>. What remains is <span class="lim">pseudonymised, not anonymous</span>.<br>
+Two questions only an authority can answer. One: does meaning two hold in law? Two: does <span class="law">Article 68(12)</span> reach the environment&#x27;s own logs?<br>
+The second question decides <span class="mod">Corollary 1.2</span> and the conditional branch of <span class="mod">Corollary 2.3</span>.<br>
+<span class="law">Datatilsynet</span> has had my <span class="law">GDPR</span> question since <span class="num">23 September</span>. The EHDS question to <span class="law">Helsedirektoratet</span> and the Ministry is <span class="lim">still to ask</span>.&quot;</p></div>
+<div class="slide"><h2>Slide 15 · Forward (55 s)</h2><p class="say">&quot;Now imagine the rules in force.<br>
+A patient asks for erasure. Within <span class="num">one month</span>, her <span class="mod">payload</span> is gone. But she can still see who looked at her record. And an auditor can still check who deleted what, when, and why.<br>
+Three bodies can make this the default. The Commission, in the <span class="law">implementing acts</span>. The <span class="law">Health Data Access Bodies</span>, in Norway <span class="law">Helsedataservice</span>. And <span class="law">TEHDAS2</span>, using my <span class="mod">Table 4.1</span>.<br>
+<span class="lim">None of this has been done yet, except the one enquiry to Datatilsynet</span>.&quot;</p></div>
+<div class="slide"><h2>Slide 16 · Close (50 s)</h2><p class="say">&quot;To close, four contributions. Each one is bounded. Each one you can check.<br>
+One: a <span class="mod">formal model</span>, where the meaning of <span class="mod">verifiable</span> decides feasibility.<br>
+Two: <span class="mod">Propositions 1 to 3</span>, proved informally and checked in code. <span class="mod">Proposition 4</span>, argued on a stated premise.<br>
+Three: a <span class="mod">mechanism specification</span>, with an analysis of what remains.<br>
+Four: an integration analysis for Norwegian infrastructure.<br>
+Back to the first record: the <span class="mod">payload</span> is gone, as the patient asked. Who looked, when, and the deletion itself stay on record.<br>
+The impossibility comes from one word, not from the obligations.<br>
+<span class="claim">Delete the payload. Keep the accountability. Log the deletion.</span> Thank you.&quot;</p></div>
+<div class="slide"><h2>Slide 17 · Backup index</h2><p class="say">Do not present. <span class="act">Type the slide number</span> when a question needs it.<br>
+Every answer: limit first, then what survives, then the thesis section.</p></div>
+<p class="meta"><b>Delivery:</b> speak 10–15% slower, pause after each number, point at the slide when you say a number. Eyes help ears.</p><hr><h1 class="part">Part 2 · Questions (Claude upgrade, about 167)</h1><div class="qa-wrap"><div class="qa-legend"><span style="color:#1f5fa8">blue = question and claim</span><span style="color:#b26a00">amber = numbers</span><span style="color:#6a3fb5">violet = law</span><span style="color:#0f7b80">teal = model and variables</span><span style="color:#b3261e">red = limit (say it first)</span><span style="color:#1e7d4f">green = where in the thesis</span></div><h1>Plain-English question sheet: why, data, laws, literature, code, audit</h1>
+<p class="qa-note">Rule for every answer: <strong>short answer first, then the limit, then the page.</strong>
+Short sentences. Define each word the first time. No idioms.
+Same claims, same numbers, same thesis sections as the deck and the story script.</p>
+<p>Story line: <strong>"One record. Two duties. One word decides."</strong></p>
+<p>Key words, defined once:
+- <strong>Payload</strong>: the personal content of the record.
+- <strong>Accountability record</strong>: who acted, and when. This is what the audit must keep.
+- <strong>Floor</strong>: the minimum time the record must stay verifiable.
+- <strong>Erasure deadline</strong>: the latest month the <span class="qa-model">payload</span> must be gone.
+- <strong>Ceiling</strong>: the latest month the research log may still exist.
+- <strong>Commitment</strong>: a seal that proves what the <span class="qa-model">payload</span> was, without showing it.
+- <strong>Verifiable</strong>: the word the law never defines. The whole thesis turns on it.</p>
+<hr />
+<h2 class="qa-sec">O. Opening script: set the understanding in two minutes, then show it</h2>
+<p>Read this slowly. About <span class="qa-num">2</span> minutes. Then go straight to the live record.</p>
+<p><strong>Hook (10 seconds).</strong>
+"Good morning. I would like you to hold one question for the next fifteen minutes: can a record be kept and deleted at the same time? By the end, I will show you one record doing exactly that, here, on this screen."</p>
+<p><strong>Invite the panel (15 seconds).</strong>
+"Please stop me if a word is unclear. There is a glossary card on your seat. Nobody is expected to know the law before we start."</p>
+<p><strong>The landscape, in three boxes (40 seconds).</strong>
+"Three rules touch the same record. First, the access log must be kept for at least a year (EHDS, <span class="qa-law">Article <span class="qa-num">73</span></span>). Second, when the patient asks, the personal content must be erased (<span class="qa-law">GDPR</span>, <span class="qa-law">Article <span class="qa-num">17</span></span>). Third, the research log must be deleted six months after the permit ends (EHDS, <span class="qa-law">Article <span class="qa-num">68</span>(12</span>)). Each rule is reasonable alone. Together, on one record, they can contradict each other."</p>
+<p><strong>Why it matters (30 seconds).</strong>
+"Health data moves across borders under the European Health Data Space. From March <span class="qa-num">2029,</span> the first priority categories must flow across the EU. Every access leaves a log. Every log has a deadline. Nobody has shown, in a formal model, how the three rules fit together."</p>
+<p><strong>Why now (15 seconds).</strong>
+"The implementing acts are due on <span class="qa-num">26</span> March <span class="qa-num">2027</span>. The design choices are still open. This is the moment when a design can still be chosen, rather than patched later."</p>
+<p><strong>The claim, in one sentence (10 seconds).</strong>
+"The conflict does not come from the laws. It comes from one word, verifiable. Read it one way and the rules cannot all hold. Read it another way and they can. I will show both readings on one record."</p>
+<p><strong>Transition (5 seconds).</strong>
+"Here is record three. In the next fifteen minutes, we will watch it, month by month, under both readings."</p>
+<p><strong>If the panel looks lost:</strong> say "Three rules, one record, one word." Then go to the live record. Do not add more law.</p>
+<hr />
+<hr />
+<h2 class="qa-sec">A. Why this topic</h2>
+<p class="qa-q"><strong>A1. What is your thesis in one sentence?</strong>
+Three European rules can meet on one audit record and conflict. The conflict comes from how we read the word "verifiable". If we read it as "accountable", a design exists that meets all three rules.
+<em>Limit: this is shown in a model and in code, not in a live system.</em> Thesis: Ch. <span class="qa-num">1.2</span>, Ch. <span class="qa-num">4</span>.</p>
+<p class="qa-q"><strong>A2. Why Design Science Research (DSR), and not a survey or a case study?</strong>
+The problem is a gap in design. Nobody has yet built a design that meets all three rules. DSR is the method for building a design and checking it. A survey asks what people think. A case study looks at one real site. Neither can show that a design is possible.
+<em>Limit: DSR gives a checked design, not a proof that it works in real hospitals.</em> Thesis: Ch. <span class="qa-num">3.2</span>.</p>
+<p class="qa-q"><strong>A3. Why this thesis?</strong>
+Cross-border health records are growing under the European Health Data Space (EHDS). The rules for keeping and deleting records were written separately. Nobody has checked how they fit together on the same record.
+<em>Why me: four years in cross-border logistics taught me that information must move, be kept, and be removed on time. This thesis applies that idea to audit records.</em> Thesis: Ch. <span class="qa-num">1.4</span>.</p>
+<p class="qa-q"><strong>A4. Why now? The main rules do not apply until <span class="qa-num">2029</span>.</strong>
+The priority data categories must be used across the EU from March <span class="qa-num">2029</span>. The second group follows in March <span class="qa-num">2031</span>. The implementing acts are due <span class="qa-num">26</span> March <span class="qa-num">2027</span>. The rules are not yet set, so the choice of design is still open. That is the moment to test it.
+<em>Limit: Norway must still bring the EHDS into the EEA Agreement.</em> Thesis: Ch. <span class="qa-num">1.4</span>.</p>
+<p class="qa-q"><strong>A5. Why not the competitors? KONFIDO, ZK-EHR, blockchain, crypto-shredding?</strong>
+- KONFIDO (2019) uses special hardware, and it treats unchangeable records as a feature. It does not meet the erasure right.
+- ZK-EHR (2026) checks access without showing data. It does not cover the conflict between retention and erasure.
+- Blockchain keeps every entry forever. That is the opposite of erasure.
+- Crypto-shredding deletes a key. Industry sources say it solves the problem, but they give no formal model.</p>
+<p>Each one solves part of the problem. None gives a formal model of all three rules together.
+<em>Limit: some sources are preprints, not peer-reviewed. No claim rests on them alone.</em> Thesis: Ch. <span class="qa-num">2.8</span>, Table <span class="qa-num">2.1</span>.</p>
+<p class="qa-q"><strong>A6. What is new here?</strong>
+Three things. A formal model of the three-rule conflict. A definition of "verifiable" that decides whether the conflict exists. A mechanism that meets that definition.
+<em>Not new: the cryptography itself is standard (AES-<span class="qa-num">256</span>-GCM, commitments, <span class="qa-model">Merkle</span> logs).</em> Thesis: Ch. <span class="qa-num">2.8</span>, Ch. <span class="qa-num">2.10</span>.</p>
+<hr />
+<h2 class="qa-sec">B. What data</h2>
+<p class="qa-q"><strong>B1. What data did you use?</strong>
+No real patient data. The main run uses <span class="qa-num">200</span> synthetic records. Half are cross-border records (100). Half are research logs from a secure environment (100). A second check uses Synthea patient files, which are synthetic histories in standard FHIR format.
+<em>Limit: the counts come from my generator. They are not real frequencies in Norway.</em> Thesis: Ch. <span class="qa-num">3.5</span>, Ch. <span class="qa-num">5</span>.</p>
+<p class="qa-q"><strong>B2. Why synthetic data?</strong>
+No real patient data was requested or obtained. Synthetic data let me test the rules without any privacy risk. The records are a test bench, not the object of study. The claims are about how audit records behave under the three rules.
+Thesis: Ch. <span class="qa-num">3.5</span>, Ch. <span class="qa-num">3.9</span>.</p>
+<p class="qa-q"><strong>B3. How good is Synthea?</strong>
+Synthea's default output follows the US profile, so its patients are American. Chen et al. (2019) computed clinical quality measures over a large Synthea cohort and compared them with publicly reported state figures. That supports its use as a test bench, not as a copy of Norway.
+<em>Limit: the Norwegian profile is not the default. The realism check does not show Norwegian behaviour.</em> Thesis: Ch. <span class="qa-num">3.5</span>.</p>
+<p class="qa-q"><strong>B4. How were the <span class="qa-num">200</span> records set up?</strong>
+Cross-border records: a ten-year <span class="qa-model">floor</span>, which is illustrative. The Norwegian pilot uses six years. Research logs: a one-year <span class="qa-model">floor</span>. The random seed is fixed at <span class="qa-num">20260915,</span> so anyone can rerun the same records.
+Thesis: Ch. <span class="qa-num">5</span>.</p>
+<p class="qa-q"><strong>B5. Why ten years for the <span class="qa-model">floor</span>?</strong>
+Ten years is illustrative. The Norwegian pilot sets six years, and that is a policy choice with no statutory basis I could find. I also run <span class="qa-num">60</span> and <span class="qa-num">72</span> months, and the conflict stays. The result does not depend on the exact number.
+Thesis: Ch. <span class="qa-num">5,</span> Ch. <span class="qa-num">4</span>; Appendix D.</p>
+<hr />
+<h2 class="qa-sec">C. The model and the propositions</h2>
+<p><strong><span class="qa-model">C1</span>. Walk me through the variables.</strong>
+- <strong><span class="qa-model">alpha</span></strong>: can the <span class="qa-model">payload</span> be read this month? <span class="qa-num">1</span> means yes, <span class="qa-num">0</span> means no.
+- <strong><span class="qa-model">V</span></strong>: is the record verifiable this month?
+- <strong><span class="qa-model">beta</span></strong>: can the patient link be read? This matters only on the broad reading.</p>
+<p>The model is about one variable, <span class="qa-model">alpha</span>, plus the rule that links <span class="qa-model">V</span> to <span class="qa-model">alpha</span>.
+Thesis: Ch. <span class="qa-num">4.1</span>, Table <span class="qa-num">4.1</span>.</p>
+<p><strong><span class="qa-model">C2</span>. Why months? Why not days?</strong>
+The law counts in months for these deadlines. The model uses a monthly grid, so each rule gives one clear month. Days would add detail but not change the result.
+<em>Limit: a monthly grid can hide a one-day overlap at the edge of a window.</em> Thesis: Ch. <span class="qa-num">4.6</span>.</p>
+<p><strong><span class="qa-model">C3</span>. What are <span class="qa-model">C1</span>, <span class="qa-model">C2</span> and <span class="qa-model">C3</span>?</strong>
+- <strong><span class="qa-model">C1</span>, the <span class="qa-model">floor</span></strong>: the record must be verifiable for the whole <span class="qa-model">floor</span> window.
+- <strong><span class="qa-model">C2</span>, erasure</strong>: from the deadline on, the <span class="qa-model">payload</span> must be gone (<span class="qa-model">alpha</span> = 0).
+- <strong><span class="qa-model">C3</span>, the <span class="qa-model">ceiling</span></strong>: after the <span class="qa-model">ceiling</span>, the research log must be gone (<span class="qa-model">alpha</span> = 0).</p>
+<p><span class="qa-model">C1</span> speaks about <span class="qa-model">V</span>. <span class="qa-model">C2</span> and <span class="qa-model">C3</span> speak about <span class="qa-model">alpha</span>. Everything depends on how <span class="qa-model">V</span> and <span class="qa-model">alpha</span> relate.
+Thesis: Ch. <span class="qa-num">4.2</span> to <span class="qa-num">4.4</span>.</p>
+<p class="qa-q"><strong>C4. What does "tri-lateral" mean?</strong>
+It means three rules on the same record: the <span class="qa-model">floor</span>, the erasure right, and the <span class="qa-model">ceiling</span>. Two-rule models are the easy case. This model holds all three together.
+Thesis: Ch. <span class="qa-num">4.5</span>.</p>
+<p class="qa-q"><strong>C5. What are the two readings of "verifiable"?</strong>
+- <strong><span class="qa-model">Reading I</span> (readable)</strong>: verifiable means the <span class="qa-model">payload</span> can be read. No law says this. The reference software works this way: it keeps every message whole and never deletes.
+- <strong><span class="qa-model">Reading II</span> (accountable)</strong>: verifiable means three things hold. Who acted and when stays intact. A binding <span class="qa-model">commitment</span> to the <span class="qa-model">payload</span> survives. Every loss of readability is logged.</p>
+<p>In <span class="qa-model">Reading I</span>, an erased <span class="qa-model">payload</span> is a broken record. In <span class="qa-model">Reading II</span>, it is the record of a lawful erasure.
+(The thesis calls these <span class="qa-model">Semantics I</span> and <span class="qa-model">Semantics II</span>. The deck uses the same names.)
+Thesis: Ch. <span class="qa-num">4.7</span>, Ch. <span class="qa-num">4.8</span>.</p>
+<p class="qa-q"><strong>C6. Walk me through <span class="qa-model">Proposition <span class="qa-num">1</span></span>.</strong>
+Under <span class="qa-model">Reading I</span>, <span class="qa-model">C2</span> needs <span class="qa-model">alpha</span> = <span class="qa-num">0</span> at the deadline. <span class="qa-model">C1</span> needs <span class="qa-model">V</span> = <span class="qa-model">alpha</span> = <span class="qa-num">1</span> across the <span class="qa-model">floor</span>. If the deadline falls inside the <span class="qa-model">floor</span> window, both cannot hold in the same month. So the model is infeasible.
+<em>Limit: <span class="qa-model">Proposition <span class="qa-num">1</span></span> is almost obvious once the reading is fixed. Its value is showing that the reading causes the conflict.</em>
+Thesis: Ch. <span class="qa-num">4.7</span>; B3.<span class="qa-num">1</span>.</p>
+<p class="qa-q"><strong>C7. Walk me through <span class="qa-model">Proposition <span class="qa-num">2</span></span>.</strong>
+Under <span class="qa-model">Reading II</span>, we can invalidate the <span class="qa-model">payload</span> at the deadline. Alpha becomes <span class="qa-num">0,</span> so <span class="qa-model">C2</span> holds. The accessor fields, the <span class="qa-model">commitment</span>, and the invalidation entry remain. So <span class="qa-model">V</span> stays <span class="qa-num">1,</span> and <span class="qa-model">C1</span> holds. The proof is a recipe: invalidate at the earliest deadline.
+<em>Limit: <span class="qa-model">C2</span> and <span class="qa-model">C3</span> hold by construction. What can actually fail is the integrity check on the log.</em> Thesis: Ch. <span class="qa-num">4.9</span>, B3.<span class="qa-num">5</span>.</p>
+<p class="qa-q"><strong>C8. Isn't <span class="qa-model">Proposition <span class="qa-num">2</span></span> true by design? You built it to pass.</strong>
+Partly, yes, and the thesis says so. The falsifiable part is the integrity check: if the log or the <span class="qa-model">commitment</span> is broken, <span class="qa-model">V</span> fails. That check is tested with tamper tests, and all three are detected.
+Thesis: Ch. <span class="qa-num">5.7</span>; CODE_REVIEW M4.</p>
+<p class="qa-q"><strong>C9. <span class="qa-model">Proposition <span class="qa-num">3</span></span>, in plain words?</strong>
+It gives the timing condition under which the three rules can be met together for one record. In plain terms: the record's <span class="qa-model">ceiling</span> must end after its <span class="qa-model">floor</span> ends, measured from where the <span class="qa-model">ceiling</span> clock starts. If the clock starts too late, the windows can overlap again. The exact inequality is in the thesis.
+<em>Limit: the anchor depends on the legal start of the <span class="qa-model">ceiling</span> clock, which is itself an interpretation.</em> Thesis: Ch. <span class="qa-num">4.6</span>, B3.<span class="qa-num">4</span>.
+Thesis: Ch. <span class="qa-num">4.6</span>, B3.<span class="qa-num">4</span>.</p>
+<p class="qa-q"><strong>C10. <span class="qa-model">Proposition <span class="qa-num">4</span></span>, in plain words?</strong>
+It says that moving the log to another place can meet the <span class="qa-model">ceiling</span>, but not the erasure right, because the right follows the data. It is argued from a stated legal premise, not proved. I say so openly.
+Thesis: B3.<span class="qa-num">8</span>.</p>
+<p class="qa-q"><strong>C11. What is "the collision with no request"?</strong>
+Research logs can conflict even if nobody asks for erasure. Under <span class="qa-model">Reading I</span>, on the broad reading of <span class="qa-law">Article <span class="qa-num">68</span>(12</span>), <span class="qa-num">39</span> of <span class="qa-num">78</span> logs with no request still collide. This is a second, independent problem.
+<em>Limit: this needs the broad reading of <span class="qa-law">Article <span class="qa-num">68</span>(12</span>).</em> Thesis: Ch. <span class="qa-num">4.4</span>, Corollary <span class="qa-num">1.2</span>.</p>
+<p class="qa-q"><strong>C12. Walk me through record <span class="qa-num">3</span>.</strong>
+Created in month <span class="qa-num">11</span>. The request comes in month <span class="qa-num">115</span>. The deadline is month <span class="qa-num">116</span>. The <span class="qa-model">floor</span> runs to month <span class="qa-num">131</span>. From month <span class="qa-num">116</span> to <span class="qa-num">131</span> the <span class="qa-model">payload</span> must be gone and also verifiable. Under <span class="qa-model">Reading I</span>, that is impossible. Under <span class="qa-model">Reading II</span>, it is fine: the <span class="qa-model">payload</span> is invalidated and the record stays verifiable.
+Thesis: Ch. <span class="qa-num">4,</span> B1.<span class="qa-num">1</span>.</p>
+<p class="qa-q"><strong>C13. Walk me through record <span class="qa-num">100</span>.</strong>
+A researcher's log, created in month <span class="qa-num">7</span>. The permit ends in month <span class="qa-num">10</span>. The <span class="qa-model">ceiling</span> is month <span class="qa-num">16</span> (six months later). The <span class="qa-model">floor</span> runs to month <span class="qa-num">19</span>. The collision is months <span class="qa-num">16</span> to <span class="qa-num">19</span>. Nobody asked for erasure.
+Thesis: B1.<span class="qa-num">2</span>.</p>
+<hr />
+<h2 class="qa-sec">D. The laws</h2>
+<p class="qa-q"><strong>D1. Which laws?</strong>
+- <strong><span class="qa-law">EHDS Regulation (EU) <span class="qa-num">2025</span>/<span class="qa-num">327</span></span></strong>: the main rules on secondary use and on audit logs. Key articles: <span class="qa-num">68</span>(12) (six-month deletion), <span class="qa-num">73</span>(1)(e) and <span class="qa-num">73</span>(2) to (5) (one-year log retention), <span class="qa-num">105</span> (dates).
+- <strong><span class="qa-law">GDPR</span></strong>: <span class="qa-law">Art. <span class="qa-num">5</span>(1)</span>(c) (data minimisation), <span class="qa-law">Art. <span class="qa-num">17</span></span> (erasure), <span class="qa-law">Art. <span class="qa-num">17</span>(3)</span>(b) (exemption for legal obligations), <span class="qa-law">Art. <span class="qa-num">19</span></span> (notice to recipients).
+- <strong><span class="qa-law">Recital <span class="qa-num">26</span></span></strong>: pseudonymised data is still personal data.
+- <strong><span class="qa-law">EDPS v SRB</span>, <span class="qa-law">C-<span class="qa-num">413</span>/<span class="qa-num">23</span> P</span> (2025)</strong>: pseudonymised data can be personal depending on who holds the key.</p>
+<p class="qa-pointer">Thesis: Ch. <span class="qa-num">1.2</span>, Ch. <span class="qa-num">2.3</span>.</p>
+<p class="qa-q"><strong>D2. Why doesn't <span class="qa-law">Article <span class="qa-num">17</span>(3</span>)(b) solve it?</strong>
+<span class="qa-law">Article <span class="qa-num">17</span>(3</span>)(b) exempts erasure only so far as it is necessary for a legal duty. The duty to keep the audit record is real. The duty to delete on request is also real. The exemption does not say which duty wins for a given record. So the conflict stays.
+Thesis: Ch. <span class="qa-num">1.2</span>, Ch. <span class="qa-num">2.3</span>; script slide <span class="qa-num">6</span>.</p>
+<p class="qa-q"><strong>D3. What is the weakest legal step?</strong>
+The broad reading of <span class="qa-law">Article <span class="qa-num">68</span>(12</span>). It says the six-month deletion covers the environment's own access logs. That reading is my interpretation, not settled law. If it is wrong, Corollary <span class="qa-num">1.2</span> and one branch of Corollary <span class="qa-num">2.3</span> fall away.
+<em>Limit: only an authority can settle it. Datatilsynet has my <span class="qa-law">GDPR</span> question since <span class="qa-num">23</span> September. The EHDS question to Helsedirektoratet and the Ministry is still to be asked.</em> Thesis: Ch. <span class="qa-num">6,</span> Ch. <span class="qa-num">7</span>.</p>
+<p class="qa-q"><strong>D4. Norway is not in the EU. Does the EHDS apply?</strong>
+Not yet. The EHDS must first be brought into the EEA Agreement. The EFTA register lists it as under scrutiny (26 November 2026).
+Thesis: Ch. <span class="qa-num">1.4</span>, Ch. <span class="qa-num">2.6</span>.</p>
+<p class="qa-q"><strong>D5. What does the Norwegian privacy notice say?</strong>
+The Helsedirektoratet privacy notice (revised <span class="qa-num">30</span> June 2026) says the MyHealth@EU search-and-view log keeps the health professional's name, registration number, role, institution type, place and lookup time for six years. The legal basis is <span class="qa-law">GDPR</span> <span class="qa-law">Art. <span class="qa-num">6</span>(1)</span>(c) and the <span class="qa-law">Patient Records Act</span> §<span class="qa-num">22</span>.
+<em>Limit: this is a notice, not a decision on the EHDS question.</em> Thesis: Ch. <span class="qa-num">2.6</span>, Appendix D.</p>
+<p class="qa-q"><strong>D6. Is what remains of the patient's record anonymous?</strong>
+No. The residue is pseudonymised, so it stays personal data. The thesis states this as a limit. It does not claim anonymity.
+Thesis: Ch. <span class="qa-num">4.8</span>, Ch. <span class="qa-num">6</span>.</p>
+<p class="qa-q"><strong>D7. Why keep the patient link at all after an erasure request?</strong>
+The auditor needs to know which patient a log entry belongs to. Deleting the link would break the audit trail. Keeping it is a residue, and the thesis says so.
+Thesis: B4.<span class="qa-num">8</span>.</p>
+<hr />
+<h2 class="qa-sec">E. The literature</h2>
+<p class="qa-q"><strong>E1. What does the literature say?</strong>
+- <strong>Crypto-erasure on ledgers</strong>: Aikebaier (2026) is a systematisation. It is a preprint, not peer-reviewed. It names erasure under multiple retention rules as an open problem.
+- <strong>Redactable and sanitisable records</strong>: Ateniese et al. (2005, 2017) show that records can be changed in controlled ways. That is different from deleting them.
+- <strong>Monitoring <span class="qa-law">GDPR</span></strong>: Arfelt, Basin and Debois (2019) check <span class="qa-law">GDPR</span> rules over logs. They do not handle the retention conflict.
+- <strong>Accumulators</strong>: Camenisch and Lysyanskaya (2002) give the proof tools for revocation.
+- <strong>NIST SP <span class="qa-num">800</span>-<span class="qa-num">88</span> Rev. <span class="qa-num">2</span></strong> recognises cryptographic erasure as a sanitisation method.</p>
+<p class="qa-pointer">Thesis: Ch. <span class="qa-num">2.4</span>, Ch. <span class="qa-num">2.5</span>.</p>
+<p class="qa-q"><strong>E2. What is the gap?</strong>
+The main gap: no published work gives a formal model of the three-rule conflict on the same records. The primitives exist. The model does not.
+Thesis: Ch. <span class="qa-num">2.9</span>.</p>
+<p class="qa-q"><strong>E3. Is the literature review systematic?</strong>
+It follows a stated protocol, with search rounds, selection criteria, and a Boolean string for replication. Section <span class="qa-num">2.1</span>.<span class="qa-num">7</span> states its limits.
+<em>Limit: it is a structured review, not a full systematic review of every database.</em> Thesis: Ch. <span class="qa-num">2.1</span>.</p>
+<p class="qa-q"><strong>E4. Which sources are weakest?</strong>
+The third band of Table <span class="qa-num">2.1</span>: preprints and industry sources. They are used only to show where the thesis sits. No claim rests on any one of them alone.
+Thesis: Ch. <span class="qa-num">2.8</span>.</p>
+<hr />
+<h2 class="qa-sec">F. The code</h2>
+<p class="qa-q"><strong>F1. What is inside the code?</strong>
+- <strong>trf_checker.py</strong>: the model. It checks <span class="qa-model">C1</span>, <span class="qa-model">C2</span> and <span class="qa-model">C3</span> month by month, under both readings. It also runs the exhaustive search.
+- <strong>crypto_envelope.py</strong>: real AES-<span class="qa-num">256</span>-GCM encryption, with one data key per record.
+- <strong><span class="qa-model">Merkle</span> log</strong>: the append-only log of creation and invalidation entries.
+- <strong>z3_check.py</strong>: an independent solver check.
+- <strong>sensitivity.py</strong> and <strong>sensitivity_secondary.py</strong>: test how the results move when the <span class="qa-model">floor</span>, the response period and the <span class="qa-model">ceiling</span> change.
+- <strong>synthea_layer.py</strong>: the realism check on Synthea payloads.
+- <strong>app.py</strong> and <strong>ui.py</strong>: the Streamlit app.
+- <strong>norwegian_layer.py</strong> and <strong>cross_sector_check.py</strong>: the Norwegian and cross-sector checks.</p>
+<p class="qa-pointer">Thesis: Ch. <span class="qa-num">5,</span> Appendix A.</p>
+<p class="qa-q"><strong>F2. How does the checker work, step by step?</strong>
+<span class="qa-num">1</span>. Create a record with its dates: creation, request, deadline, permit end.
+<span class="qa-num">2</span>. For each month, compute <span class="qa-model">alpha</span> (readable) and <span class="qa-model">V</span> (verifiable).
+<span class="qa-num">3</span>. Check <span class="qa-model">C1</span> over the <span class="qa-model">floor</span> window, <span class="qa-model">C2</span> at the deadline, and <span class="qa-model">C3</span> at the <span class="qa-model">ceiling</span>.
+<span class="qa-num">4</span>. Report any violation with its month.
+<span class="qa-num">5</span>. Under <span class="qa-model">Reading II</span>, also check the integrity of the log and the <span class="qa-model">commitment</span>.
+Thesis: Ch. <span class="qa-num">5</span>.</p>
+<p class="qa-q"><strong>F3. How does the encryption work?</strong>
+Each <span class="qa-model">payload</span> gets its own random <span class="qa-num">256</span>-bit data key. The <span class="qa-model">payload</span> is encrypted with AES-<span class="qa-num">256</span>-GCM. The key is wrapped with a second key. A salted <span class="qa-model">commitment</span>, a hash, binds the <span class="qa-model">payload</span> without showing it. Erasure means destroying the data key, and the ciphertext and the salt.
+<em>Limit: destroying a key is attested, not proved. A hardware security module is recommended for key custody.</em> Thesis: Ch. <span class="qa-num">4.9</span>, B4.<span class="qa-num">1</span> to B4.<span class="qa-num">3</span>.</p>
+<p class="qa-q"><strong>F4. What does the code not do?</strong>
+- It does not protect against rewriting the whole log. That needs roots published outside the operator's control. The thesis specifies this and does not build it.
+- It is not a deployed system.
+- It uses synthetic data only.
+- The dynamic accumulator is specified, not implemented.</p>
+<p class="qa-pointer">Thesis: Ch. <span class="qa-num">5.7</span>, Ch. <span class="qa-num">6.1</span>.</p>
+<p class="qa-q"><strong>F5. How many tests?</strong>
+The code review reports <span class="qa-num">56</span> automated tests passing. The Z3 check reports <span class="qa-num">9</span> of <span class="qa-num">9</span>. The exhaustive search covers <span class="qa-num">2</span> to the power <span class="qa-num">14</span> <span class="qa-model">alpha</span> patterns.
+Thesis: CODE_REVIEW §<span class="qa-num">1</span>.</p>
+<hr />
+<h2 class="qa-sec">G. How the code was audited and fixed</h2>
+<p class="qa-q"><strong>G1. How was the code audited?</strong>
+Two review passes, recorded in CODE_REVIEW.md. The first pass verified every reported figure. Each finding was checked against the code, and the result was rerun from clean.
+Thesis: Code review record.</p>
+<p class="qa-q"><strong>G2. What did the first pass find?</strong>
+One critical and sixteen major findings. The critical one: the reproduction README gave the wrong reference <span class="qa-model">commitment</span> for record <span class="qa-num">100</span>. An examiner following it would think a correct reproduction had failed. It was corrected in both repositories.
+Thesis: CODE_REVIEW §<span class="qa-num">2</span>.</p>
+<p class="qa-q"><strong>G3. Which major bugs matter most?</strong>
+- The <span class="qa-num">54</span> tests cited in the appendix were not in the repository. Now fixed: the tests are included and pass.
+- The brute-force check gave a wrong answer when the horizon was too short. It now raises an error.
+- The global audit log grew on every rerun of the hosted app. Each population now has its own log.
+- The checker exited with code <span class="qa-num">0</span> even on failure. It now fails.</p>
+<p class="qa-pointer">Thesis: CODE_REVIEW §<span class="qa-num">2,</span> §<span class="qa-num">3</span>.</p>
+<p class="qa-q"><strong>G4. What did the second pass find?</strong>
+That the first fix for the audit log was itself flawed. Two populations generated before invalidation shared one log. It is now fixed: each record is bound to its own log when created.
+Thesis: CODE_REVIEW §<span class="qa-num">3,</span> P2-<span class="qa-model">C1</span>.</p>
+<p class="qa-q"><strong>G5. Did any result change after the review?</strong>
+No. A fresh run reproduces every reported figure byte for byte. The changes were to wording, paths, and the checks.
+Thesis: CODE_REVIEW §<span class="qa-num">1,</span> §<span class="qa-num">4</span>.</p>
+<p class="qa-q"><strong>G6. How do you know the code matches the model?</strong>
+Three independent checks agree: the exhaustive search, the Z3 solver, and the Synthea run. The Synthea run changed every <span class="qa-model">commitment</span>, and no count changed.
+<em>Limit: this shows the code implements the model. It is not independent proof of the law.</em> Thesis: Ch. <span class="qa-num">5.8</span>.</p>
+<p class="qa-q"><strong>G7. What was the red-team review?</strong>
+Seven simulated critics, R1 to R7: a cryptographer, a formal-methods reviewer, a data-protection lawyer, a systems engineer, a logistics professor, a prior-art hunter, and a relevance sceptic. Each attack and its answer is recorded.
+Thesis: RED_TEAM.md.</p>
+<hr />
+<h2 class="qa-sec">H. Hard questions and how to answer them</h2>
+<p class="qa-q"><strong>H1. "This is crypto-shredding with a new name."</strong>
+Concede the primitive is standard. The contribution is the formal model, the definition of verifiable, and the log that survives erasure.</p>
+<p class="qa-q"><strong>H2. "Why not delete the record and log the deletion?"</strong>
+That is close to the mechanism. The point is that the log must survive, and it must not hold the <span class="qa-model">payload</span>. Deleting the whole record would break the audit chain.</p>
+<p class="qa-q"><strong>H3. "Can the operator rewrite the log?"</strong>
+Concede. The <span class="qa-model">Merkle</span> log detects a mismatch between a record and its log. It does not stop a full rewrite. A rewrite needs roots published outside the operator's control. That is specified, not built.</p>
+<p class="qa-q"><strong>H4. "Is the residue anonymous?"</strong>
+No. It is pseudonymised, so it stays personal data. That is a limit.</p>
+<p class="qa-q"><strong>H5. "Who endorses <span class="qa-model">Reading II</span>?"</strong>
+No authority has yet. The question is open with Datatilsynet and not yet asked to Helsedirektoratet. The thesis says so.</p>
+<p class="qa-q"><strong>H6. "Isn't <span class="qa-model">Proposition <span class="qa-num">1</span></span> trivial?"</strong>
+Yes, once the reading is fixed. Its job is to show that the reading is the cause.</p>
+<p class="qa-q"><strong>H7. "Synthetic data. What can it show?"</strong>
+It shows that the design works on realistic structure. It does not show Norwegian frequencies or costs.</p>
+<p class="qa-q"><strong>H8. "What would change your mind?"</strong>
+A regulator rejects <span class="qa-model">Reading II</span>, or a real log shows that the integrity check fails in practice.</p>
+<p class="qa-q"><strong>H9. "Why is this a logistics thesis?"</strong>
+The problem is information moving, being kept, and being removed on time. That is logistics of information.
+Thesis: Ch. <span class="qa-num">1.4</span>, Ch. <span class="qa-num">2.7</span>.</p>
+<p class="qa-q"><strong>H10. "What is your contribution in one sentence?"</strong>
+The conflict comes from reading "verifiable" as "readable". Read it as "accountable", and the design meets all three rules.</p>
+<hr />
+<hr />
+<h2 class="qa-sec">I. Design Science Research (DSR), in full</h2>
+<p><strong>I1. What is Design Science Research?</strong>
+DSR is a method for research that builds a useful designed thing (an "artefact") and checks it against a real problem. Here the artefact is a model, a mechanism, and a working demonstration. The question it answers is "can this be designed, and does it work?" rather than "what do people think?"
+<em>Academic: DSR builds and evaluates artefacts against a problem environment (utility) and a knowledge base (rigour) (Hevner et al., 2004).</em> Thesis: Ch. <span class="qa-num">3.1</span>, pp. <span class="qa-num">37</span> to <span class="qa-num">39</span>.</p>
+<p><strong>I2. Why DSR and not another method?</strong>
+Four reasons, in plain terms:
+- A survey or interview gives opinions. Our problem is a conflict between rules. Opinions cannot show that a design is possible.
+- A literature review alone gives synthesis. But the gap is that no design exists. A review cannot fill a gap that is a missing design.
+- Formal methods alone give a model with no working system. That leaves the question "does it run?" open.
+- DSR gives a design, a check of the design, and a clear statement of what it does not show.</p>
+<p><em>Academic: the problem is a missing artefact, so a design-oriented method is the appropriate paradigm (Hevner et al., <span class="qa-num">2004</span>; Peffers et al., 2007).</em> Thesis: §<span class="qa-num">3.1</span> and §<span class="qa-num">3.2</span>.</p>
+<p><strong>I3. What are Peffers' six activities, and where are they in the thesis?</strong>
+<span class="qa-num">1</span>. Problem identification: the conflict, shown from primary sources (Ch. <span class="qa-num">1</span> and 2).
+<span class="qa-num">2</span>. Objectives: the research question and three sub-questions (Ch. <span class="qa-num">1</span>.3).
+<span class="qa-num">3</span>. Design and development: the TRF Model, the two readings, the propositions, the mechanism (Ch. 4).
+<span class="qa-num">4</span>. Demonstration: the code, on <span class="qa-num">200</span> synthetic records (Ch. 5).
+<span class="qa-num">5</span>. Evaluation: proofs, exhaustive search, the Z3 solver, the Synthea check, and limits (Ch. <span class="qa-num">5</span> and 6).
+<span class="qa-num">6</span>. Communication: the thesis and the app (Ch. <span class="qa-num">6</span> and 7).</p>
+<p><em>A formal-modelling step is added between <span class="qa-num">2</span> and <span class="qa-num">3,</span> because the problem is first stated as a feasibility question.</em> Thesis: §<span class="qa-num">3.2</span> and §<span class="qa-num">3.3</span>.</p>
+<p><strong>I4. What kind of artefacts did you make?</strong>
+Two of Hevner's four levels, claimed honestly:
+- a <strong>model</strong> (the TRF Model: variables, three rules, two readings, propositions);
+- a <strong>partial instance</strong> (the checker and the viewer, over synthetic data).</p>
+<p>No deployed system is claimed. The mechanism specification could also be read as a method. That reading is mine, and the thesis does not say it.
+Thesis: §<span class="qa-num">3.3</span>, §<span class="qa-num">5.2</span>.</p>
+<p><strong>I5. How was the artefact evaluated?</strong>
+Analytically, not in a live setting. Internal validity is checked by proof and by executable checks. External validity is checked against verified infrastructure, requirement by requirement (Table <span class="qa-num">4</span>.1). Reliability is checked by a fixed seed, so anyone can rerun the same results.
+<em>Limit: this is an artificial evaluation. Utility in real operation, and whether people accept the design, are not evaluated.</em> Thesis: §<span class="qa-num">3.7</span>, §<span class="qa-num">6.6</span>.</p>
+<p><strong>I6. Why were interviews designed but not run?</strong>
+The instrument is in Appendix C: eight experts, a semi-structured guide, and <span class="qa-num">16</span> rating items. Running it means processing personal data about identifiable people. That needs Sikt notification, which takes four to six weeks. The thesis lists it as future work.
+<em>Limit: the evaluation does not include practitioner views.</em> Thesis: §<span class="qa-num">3.8</span>, Appendix C, §<span class="qa-num">7.5</span>.</p>
+<p><strong>I7. How does DSR fit Hevner's seven guidelines?</strong>
+The thesis does not table them. I mapped them myself, in the viva book (B5.5). Problem relevance: the <span class="qa-num">2029</span> deadline and the Norwegian pilot. Rigour: primary legal sources, stated proofs, a reproducible code base. Contributions: four bounded contributions.
+<em>Limit: this mapping is my reading, not the thesis's own.</em> Thesis: Statement of Contribution, pp. ix to x.</p>
+<hr />
+<h2 class="qa-sec">J. The literature review, section by section</h2>
+<p><strong>J1. What is the literature review for?</strong>
+It answers three questions: what does the law require, what has been built, and where is the gap. It has seven parts, <span class="qa-num">2.2</span> to <span class="qa-num">2.8</span>, then the gaps (2.9) and the positioning (2.10).</p>
+<p><strong>J2. Section <span class="qa-num">2.1</span>: how was the review done?</strong>
+It states a protocol: the sources searched, the search rounds, the selection criteria, and a Boolean string so others can repeat it. Section <span class="qa-num">2.1</span>.<span class="qa-num">7</span> names its limits.
+<em>Limit: it is a structured review, not an exhaustive one.</em> Thesis: Ch. <span class="qa-num">2.1</span>.</p>
+<p><strong>J3. Section <span class="qa-num">2.2</span>: the cross-border landscape.</strong>
+The <span class="qa-law">EHDS Regulation (EU) <span class="qa-num">2025</span>/<span class="qa-num">327</span></span> entered into force on <span class="qa-num">26</span> March <span class="qa-num">2025</span>. It is phased in over several years. Cross-border exchange already runs on the NCP platform (NCPeH in Norway). The two layers are now converging.
+Thesis: §<span class="qa-num">2.2</span>.</p>
+<p><strong>J4. Section <span class="qa-num">2.3</span>: the three retention regimes.</strong>
+This is the core tension. Three sources each set a duty, and none resolves the others:
+- the technical audit profile (IHE ATNA), which sets audit logging;
+- the <span class="qa-law">EHDS Regulation</span>, which sets the one-year log <span class="qa-model">floor</span> and the six-month deletion <span class="qa-model">ceiling</span>;
+- <span class="qa-law">GDPR</span> <span class="qa-law">Article <span class="qa-num">17</span></span>, which sets the right to erasure.</p>
+<p class="qa-pointer">Thesis: §<span class="qa-num">2.3</span>, §<span class="qa-num">1.2</span>.</p>
+<p><strong>J5. Section <span class="qa-num">2.4</span>: cryptographic approaches.</strong>
+Four strands: trusted hardware (KONFIDO), blockchain audit logs, zero-knowledge proofs (ZK-EHR), and crypto-shredding and erasure in integrity structures. Each addresses part of the problem.
+<em>Limit: the cryptographic primitives are established. The contribution is not a new primitive.</em> Thesis: §<span class="qa-num">2.4</span>.</p>
+<p><strong>J6. Section <span class="qa-num">2.5</span>: formal approaches to compliance.</strong>
+Legal compliance can be treated as a satisfiability problem. Feng et al. (2023) do this for legal rules with temporal logic and SMT solvers. Our method follows the same tradition, so the novelty claim is bounded.
+Thesis: §<span class="qa-num">2.5</span>.</p>
+<p><strong>J7. Section <span class="qa-num">2.6</span>: the Norwegian infrastructure.</strong>
+Three layers: governance through Helsedataservice, data custodians (registries), and analytical processing in secure environments. Folkehelseinstituttet has been designated the national coordinating access body. The number of access bodies is not yet settled.
+Thesis: §<span class="qa-num">2.6</span>.</p>
+<p><strong>J8. Section <span class="qa-num">2.7</span>: the information logistics framing.</strong>
+The problem is framed as the flow and storage of information under rules. The framing uses the discipline's own definitions. It is why this is a logistics thesis.
+Thesis: §<span class="qa-num">2.7</span>.</p>
+<p><strong>J9. Section <span class="qa-num">2.8</span>: the comparison.</strong>
+Table <span class="qa-num">2.1</span> compares the nearest systems on six points: cross-border scope, hardware dependency, erasure, primary or secondary use, Norwegian context, and a formal model of the conflict. Only this thesis has a formal model of the conflict and cross-border scope together.
+<em>Limit: some rows are preprints or industry sources. They show position, not weight.</em> Thesis: §<span class="qa-num">2.8</span>, Table <span class="qa-num">2.1</span>.</p>
+<p><strong>J10. Section <span class="qa-num">2.9</span>: the four gaps.</strong>
+<span class="qa-num">1</span>. Formal: no published formal model of the three rules together. This is the primary gap.
+<span class="qa-num">2</span>. Application: the primitives exist, but nobody applied them to this audit trail.
+<span class="qa-num">3</span>. Context: Norway's SPE criteria are still in hearing form, and the operational reality is fragmented.
+<span class="qa-num">4</span>. Legal-technical: the regulatory corridor for key deletion has not been mapped onto audit trails.</p>
+<p class="qa-pointer">Thesis: §<span class="qa-num">2.9</span>.</p>
+<p><strong>J11. Section <span class="qa-num">2.10</span>: the positioning.</strong>
+The thesis claims the formal characterisation, the reading of verifiability, and the mechanism. It does not claim the primitives, the general method, or the reconciliation idea itself.
+Thesis: §<span class="qa-num">2.10</span>.</p>
+<hr />
+<h2 class="qa-sec">K. Competitors and rival designs</h2>
+<p><strong>K1. Who are the closest competitors?</strong>
+- <strong>KONFIDO (2019)</strong>: a blockchain audit log on OpenNCP, with trusted hardware (Intel SGX). It treats unchangeable records as a feature, so it does not meet erasure.
+- <strong>ZK-EHR (Albalwy, 2026)</strong>: zero-knowledge checks of access across institutions. It handles revocation, not the retention conflict.
+- <strong>Ledger crypto-erasure (Aikebaier, 2026)</strong>: a systematisation of erasure on public ledgers. It excludes retention law by scope.
+- <strong>Crypto-shredding pattern (VeritasChain, 2026)</strong>: delete a key on request. Industry source, asserted, no model.
+- <strong>SPUHiN criteria (2025)</strong>: a Norwegian policy framework. It does not address erasure at any grade.</p>
+<p class="qa-pointer">Thesis: Table <span class="qa-num">2.1</span>.</p>
+<p><strong>K2. What is the difference from each?</strong>
+- Against KONFIDO: our design is software only, and personal data stays off the log.
+- Against ZK-EHR: we address retention, not just access.
+- Against Aikebaier: we treat all three rules, not only erasure.
+- Against crypto-shredding: we add the <span class="qa-model">ceiling</span>, a formal model, and a checkable record.</p>
+<p class="qa-pointer">Thesis: Table <span class="qa-num">2.1</span>, §<span class="qa-num">2.4</span>.</p>
+<p><strong>K3. Which rival designs did you test?</strong>
+Six rivals, each with a reason it fails:
+<span class="qa-num">1</span>. Do nothing and rely on <span class="qa-law">Article <span class="qa-num">17</span>(3</span>)(b). Fails, because the exemption covers only what is necessary, and <span class="qa-law">Article <span class="qa-num">68</span>(12</span>) has no such exemption.
+<span class="qa-num">2</span>. Anonymise the record. Fails, because accountability needs identifiable logs.
+<span class="qa-num">3</span>. Pseudonymise only. Fails, because pseudonymised data is still personal data (<span class="qa-law">Recital <span class="qa-num">26</span></span>).
+<span class="qa-num">4</span>. Delete the whole entry and log the deletion. Fails the <span class="qa-model">floor</span>, because there is no <span class="qa-model">commitment</span> to show what was deleted. We concede it is close for cross-border records.
+<span class="qa-num">5</span>. Keep recoverable encrypted copies (DePaul). Fails the <span class="qa-model">ceiling</span>, because keyed copies stay personal data.
+<span class="qa-num">6</span>. Move the logs out at permit closure. Meets the <span class="qa-model">ceiling</span>, but not the right (<span class="qa-model">Proposition <span class="qa-num">4</span></span>).</p>
+<p class="qa-pointer">Thesis: §<span class="qa-num">4.10</span>.</p>
+<p><strong>K4. What is the strongest attack on novelty?</strong>
+"This is framing, not a contribution." Our answer: the framing has consequences. <span class="qa-model">Proposition <span class="qa-num">1</span></span> rules out a whole class of designs. The mechanism follows from the proof.
+<em>The second attack: "DePaul already did this."</em> They reach a similar engineering insight, and we credit it. The difference is direction: they keep recoverable copies, which the <span class="qa-model">ceiling</span> forbids, and they have no verifiability semantics.
+Thesis: B6.<span class="qa-num">3,</span> §<span class="qa-num">2.4</span>.</p>
+<hr />
+<h2 class="qa-sec">L. The propositions, in plain English and in academic form</h2>
+<p><strong>L1. What is the model, in one paragraph?</strong>
+Each record has one key variable, <span class="qa-model">alpha</span>: can the <span class="qa-model">payload</span> be read this month? A second variable, <span class="qa-model">V</span>, says whether the record is verifiable. Three rules apply: <span class="qa-model">C1</span> (the <span class="qa-model">floor</span>: stay verifiable for the <span class="qa-model">floor</span> window), <span class="qa-model">C2</span> (erasure: <span class="qa-model">payload</span> unreadable from the deadline), <span class="qa-model">C3</span> (<span class="qa-model">ceiling</span>: research logs gone six months after the permit ends, on the broad reading). The result depends on how <span class="qa-model">V</span> relates to <span class="qa-model">alpha</span>.
+Thesis: §<span class="qa-num">4.2</span> to §<span class="qa-num">4.5</span>.</p>
+<p><strong>L2. <span class="qa-model">Proposition <span class="qa-num">1</span></span>, plain.</strong>
+If "verifiable" means "readable", some records have no possible schedule. That happens when the erasure deadline falls inside the <span class="qa-model">floor</span> window. The two demands contradict each other in one month.
+<em>Academic: under <span class="qa-model">Semantics I</span>, the constraint system {<span class="qa-model">C1</span>, <span class="qa-model">C2</span>, <span class="qa-model">C3</span>} is infeasible for any record whose erasure or <span class="qa-model">ceiling</span> deadline falls on or before the end of its <span class="qa-model">floor</span> window.</em> Thesis: §<span class="qa-num">4.6</span>, B3.<span class="qa-num">1</span>.
+<em>Limit: <span class="qa-model">Proposition <span class="qa-num">1</span></span> is nearly immediate once the reading is fixed. Its value is that it shows the reading is the cause.</em></p>
+<p><strong>L3. Corollary <span class="qa-num">1.1</span>, plain.</strong>
+For cross-border records under the Norwegian six-year pilot <span class="qa-model">floor</span>, any erasure request arriving before the last month of the window collides.
+<em>Academic: infeasible whenever t_r(a) ≤ t(a) + F(a) − δ, with F the national <span class="qa-model">floor</span>.</em> Thesis: §<span class="qa-num">4.6</span>, B3.<span class="qa-num">2</span>.</p>
+<p><strong>L4. Corollary <span class="qa-num">1.2</span>, plain.</strong>
+Research logs collide even with no erasure request, if the <span class="qa-model">ceiling</span> reaches them on the broad reading. In our run, <span class="qa-num">39</span> of <span class="qa-num">78</span> such logs collide.
+<em>Academic: the <span class="qa-model">ceiling</span> disjunct of <span class="qa-model">Proposition <span class="qa-num">1</span></span>, applied to secondary records with ρ = <span class="qa-num">1,</span> gives infeasibility without any request.</em> Thesis: §<span class="qa-num">4.6</span>, B3.<span class="qa-num">3</span>.
+<em>Limit: this needs the broad reading of <span class="qa-law">Article <span class="qa-num">68</span>(12</span>). The authority has not confirmed it.</em></p>
+<p><strong>L5. <span class="qa-model">Proposition <span class="qa-num">2</span></span>, plain.</strong>
+If "verifiable" means "accountable", every record can meet all three rules, whatever the dates and the <span class="qa-model">floor</span>.
+The trick: at the deadline, we invalidate the <span class="qa-model">payload</span> (<span class="qa-model">alpha</span> becomes 0). The accessor fields, the <span class="qa-model">commitment</span>, and the invalidation entry stay, so the record stays verifiable. No rule is broken.
+<em>Academic: under <span class="qa-model">Semantics II</span>, {<span class="qa-model">C1</span>, <span class="qa-model">C2</span>, <span class="qa-model">C3</span>} is jointly satisfiable for every record, request pattern, and <span class="qa-model">floor</span>, by constructive invalidation at t^I = min(t_r + δ, t_π + <span class="qa-num">6,</span> t + P).</em> Thesis: §<span class="qa-num">4.7</span>, B3.<span class="qa-num">5</span>.
+<em>Limit: <span class="qa-model">C2</span> and <span class="qa-model">C3</span> hold by construction. The part that can fail is the integrity check on the log.</em></p>
+<p><strong>L6. Corollaries <span class="qa-num">2.1</span> and <span class="qa-num">2.2</span>, plain.</strong>
+- <span class="qa-num">2.1</span>: the system does not need to predict the future. It reacts when a request or a permit expiry happens.
+- <span class="qa-num">2.2</span>: the same mechanism works whatever <span class="qa-model">floor</span> the law or the controller sets.</p>
+<p><em>Academic: t^I is a minimum of event times, each known when its event occurs; F enters <span class="qa-model">C1</span> only as the window's end.</em> Thesis: §<span class="qa-num">4.7</span>, B3.<span class="qa-num">6</span>.</p>
+<p><strong>L7. Corollary <span class="qa-num">2.3</span>, plain.</strong>
+If an auditor needs part of the logged data, keep that part with the accessor fields. This works everywhere, except where the kept part is health data in a research environment. There the old collision comes back for that part.
+<em>Academic: partition the <span class="qa-model">payload</span> into needed and rest parts, and retain the needed part; the trajectory of <span class="qa-model">Proposition <span class="qa-num">2</span></span> applies to the rest.</em> Thesis: §<span class="qa-num">4.7</span>, B3.<span class="qa-num">7</span>.</p>
+<p><strong>L8. <span class="qa-model">Proposition <span class="qa-num">3</span></span>, plain.</strong>
+A <span class="qa-model">ceiling</span> clashes with a <span class="qa-model">floor</span> only if it ends on or before the <span class="qa-model">floor</span> ends. If both clocks start at the same time, the clash is visible in the statute. If the clocks start at different events, the statute can look harmless. Only each record's dates reveal the clash.
+<em>Academic: with a <span class="qa-model">floor</span> of F months from t(a) and a <span class="qa-model">ceiling</span> of L months from e(a) ≥ t(a), joint satisfiability holds iff e(a) + L &gt; t(a) + F.</em> Thesis: §<span class="qa-num">4.6</span>, B3.<span class="qa-num">4</span>.
+<em>Limit: the anchor depends on the legal start of the <span class="qa-model">ceiling</span> clock. That start is an interpretation.</em></p>
+<p><strong>L9. <span class="qa-model">Proposition <span class="qa-num">4</span></span>, plain.</strong>
+Moving the logs to another place can meet the <span class="qa-model">ceiling</span>. It does not meet the right to erasure, because that right follows the data to whoever holds it.
+<em>Academic: this result depends on the explicit legal premise that a controller receiving a relocated record also receives the <span class="qa-law">Article <span class="qa-num">17</span>(1</span>) obligation.</em> Thesis: §<span class="qa-num">4.10</span>, B3.<span class="qa-num">8</span>.
+<em>Limit: the premise is stated, not derived. A lawyer can reject it.</em></p>
+<p><strong>L10. What is "proved" and what is "argued"?</strong>
+Propositions <span class="qa-num">1</span> to <span class="qa-num">3</span> are proved, informally, and checked by code and by the Z3 solver. <span class="qa-model">Proposition <span class="qa-num">4</span></span> is argued from a stated premise. The thesis keeps the two apart.
+Thesis: §<span class="qa-num">4.6</span> to §<span class="qa-num">4.10</span>, Ch. <span class="qa-num">5</span>.</p>
+<hr />
+<h2 class="qa-sec">M. The code: components, and how to run them</h2>
+<p><strong>M1. What are the main components?</strong>
+- <strong>trf_checker.py</strong>: the feasibility checker. It generates the <span class="qa-num">200</span> records, checks <span class="qa-model">C1</span> to <span class="qa-model">C3</span> month by month under both readings, and runs the exhaustive search. Running it reproduces <span class="qa-num">95,</span> <span class="qa-num">90,</span> <span class="qa-num">39,</span> <span class="qa-num">0</span> and <span class="qa-num">138</span>. This is the load-bearing component.
+- <strong>crypto_envelope.py</strong>: an optional module with real AES-<span class="qa-num">256</span>-GCM. Each <span class="qa-model">payload</span> gets its own random <span class="qa-num">256</span>-bit data key. Destroying the key makes the <span class="qa-model">payload</span> unrecoverable. Destruction itself is attested, not proved.
+- <strong>z3_check.py</strong>: an optional module. It asks the Z3 solver whether any record, inside the stated bounds, contradicts Propositions <span class="qa-num">1</span> to <span class="qa-num">3</span>. Each check is posed as "find a counterexample".
+- <strong>sensitivity.py</strong> and <strong>sensitivity_secondary.py</strong>: test how the results move when the <span class="qa-model">floor</span>, the response period and the <span class="qa-model">ceiling</span> change.
+- <strong>synthea_layer.py</strong>: the realism check. It replaces the synthetic byte strings with Synthea FHIR R4 records and reproduces the realism table.
+- <strong>norwegian_layer.py</strong> and <strong>cross_sector_check.py</strong>: the Norwegian context and a police-register case outside health.
+- <strong>app.py</strong> and <strong>ui.py</strong>: the Streamlit app. The app shows results from the checker unchanged. The interface computes nothing itself.</p>
+<p class="qa-pointer">Thesis: Ch. <span class="qa-num">5</span> and Appendix A.</p>
+<p><strong>M2. How does the checker decide a record?</strong>
+<span class="qa-num">1</span>. Create the record: creation, request, deadline, permit end.
+<span class="qa-num">2</span>. Each month: compute <span class="qa-model">alpha</span> and <span class="qa-model">V</span>.
+<span class="qa-num">3</span>. Check <span class="qa-model">C1</span> across the <span class="qa-model">floor</span>, <span class="qa-model">C2</span> at the deadline, <span class="qa-model">C3</span> at the <span class="qa-model">ceiling</span>.
+<span class="qa-num">4</span>. Report any violation with its month.
+<span class="qa-num">5</span>. Under <span class="qa-model">Semantics II</span>, also check the log and the <span class="qa-model">commitment</span>.</p>
+<p class="qa-pointer">Thesis: Ch. <span class="qa-num">5</span>.</p>
+<p><strong>M3. How does the encryption work, in plain words?</strong>
+A random key is made for each <span class="qa-model">payload</span>. The <span class="qa-model">payload</span> is encrypted with it. The key is wrapped with a second key. A salted <span class="qa-model">commitment</span>, a hash, proves what the <span class="qa-model">payload</span> was without showing it. Erasure means destroying the data key, and the ciphertext and salt.
+<em>Limit: destroying a key is attested, not proved. A hardware security module is recommended.</em> Thesis: B4.<span class="qa-num">1</span> to B4.<span class="qa-num">3,</span> §<span class="qa-num">4.9</span>.</p>
+<p><strong>M4. What is the <span class="qa-model">Merkle</span> log?</strong>
+An append-only list of entries, built as a tree. Each entry can be proved to be in the log with a short proof, against a root hash. The construction follows Certificate Transparency.
+<em>Limit: it detects a mismatch between a record and its log. It does not, by itself, stop someone rewriting the whole log. A root published outside the operator's control is needed for that.</em> Thesis: B4.<span class="qa-num">3,</span> Ch. <span class="qa-num">5.7</span>.</p>
+<p><strong>M5. How do I run it?</strong>
+From the code repository: <code>python3 trf_checker.py</code> prints the four headline numbers and the invalidation count. <code>python3 z3_check.py</code> runs the solver check if the Z3 package is installed. The Streamlit app runs the same code.
+Thesis: Appendix A.</p>
+<p><strong>M6. What does the code not do?</strong>
+- It does not stop a full log rewrite on its own.
+- It is not deployed.
+- It uses synthetic data.
+- The accumulator is specified, not built.</p>
+<p class="qa-pointer">Thesis: Ch. 5.7, Ch. 6.1.</p>
+<hr />
+<h2 class="qa-sec">N. General master defence questions, short answers</h2>
+<p><strong>N1. What is your research question?</strong>
+How can a verifiable crypto-erasure mechanism reconcile the three retention rules for cross-border health data under the EHDS, while keeping audit integrity in a Norwegian setting? Thesis: §1.3.</p>
+<p><strong>N2. What are your three sub-questions?</strong>
+SQ1: where exactly do the rules conflict, and under what conditions are they jointly satisfiable? SQ2: can an invalidation mechanism satisfy all three? SQ3: how would it fit Norway's infrastructure? Thesis: §1.3.</p>
+<p><strong>N3. What is your contribution?</strong>
+Four bounded contributions: the formal model, Propositions 1 to 3 proved and checked, the mechanism specification with its residue, and the Norwegian integration analysis. Thesis: Statement of Contribution.</p>
+<p><strong>N4. What is new, and what is borrowed?</strong>
+New: the formal model of the three-rule conflict, and the reading of verifiability that decides it. Borrowed: the cryptography, the Merkle log, the satisfiability method. Thesis: B6.1.</p>
+<p><strong>N5. What are the limits?</strong>
+Synthetic data. No deployment. Informal proofs. Key destruction attested, not proved. The residue is pseudonymised, not anonymous. The broad reading of Article 68(12) is unconfirmed. Thesis: Ch. 6.</p>
+<p><strong>N6. How valid is your evaluation?</strong>
+Internal validity: proofs and executable checks. External validity: the requirements in Table 4.1. It is artificial, not naturalistic. Thesis: §3.7.</p>
+<p><strong>N7. How reliable is it?</strong>
+Deterministic, with a fixed seed (20260915), and every command has a recorded output. The results reproduce byte for byte after review. Thesis: CODE_REVIEW §1.</p>
+<p><strong>N8. What about ethics?</strong>
+No real patient data was requested or obtained. Interviews were designed but not run, pending Sikt notification. Thesis: §3.9.</p>
+<p><strong>N9. How does this generalise?</strong>
+The structure (floor, right, ceiling) is probably not specific to health. A Norwegian police-register case shows the same structure outside health. Thesis: §6.9, §6.10.</p>
+<p><strong>N10. What future work follows?</strong>
+Run the practitioner panel after Sikt approval. Get legal answers from the authorities. Build the roots and the accumulator. Test in a real environment. Thesis: §7.5.</p>
+<p><strong>N11. What would you do differently?</strong>
+Possible answer, as the candidate: earlier contact with the authority, and an interview run sooner. Be honest and specific, not defensive.</p>
+<p><strong>N12. Why is this a logistics thesis?</strong>
+It is about information flow, storage, and removal under rules. The discipline's own definitions cover that. Thesis: §2.7.</p>
+<p><strong>N13. What did you learn?</strong>
+Accurately: that the conflict sits in one word, not in the rules. And that a formal model can change what counts as a solution.</p>
+<p><strong>N14. Why this supervisor?</strong>
+Prof. João Ferreira supervised the project. Keep this answer factual, and name what he contributed.</p>
+<p><strong>N15. How much of the work is yours?</strong>
+The model, the mechanism, the code, and the analysis are mine. Use of AI tools is declared in the thesis (AI declaration), with the links. Say this plainly.</p>
+<p><strong>N16. Can the law change the answer?</strong>
+Yes. If the authority rejects Reading II, the mechanism fails. If the authority confirms the broad reading, Corollary 1.2 stands. The model shows exactly which assumption each result depends on.</p>
+<p><strong>N17. Why not ask a lawyer?</strong>
+We do not give a legal opinion. The thesis states its legal reading, cites its sources, and asks the authorities. That is the honest position.</p>
+<hr />
+<hr />
+<h2 class="qa-sec">P. How the work was done: method, truth, and AI (for Björn)</h2>
+<p><strong>P1. How did you actually code this? What was the thought process?</strong>
+Specification first, code second. I wrote the formal model in words and symbols, then coded the checks so that each check mirrors one rule. Then I attacked the code: exhaustive search over every pattern of readable months, a separate Z3 solver check over all parameter values in the stated bounds, tamper tests on the log, and two independent review passes recorded in CODE_REVIEW.md. Each finding was verified against the code before it was accepted.
+<em>Limit: the code shows the model is implemented. It does not show the law says what the model assumes.</em> Thesis: Ch. 5, CODE_REVIEW.md.</p>
+<p><strong>P2. Who wrote the code?</strong>
+Claude, an AI model, drafted much of the Python under my direction. I specified the behaviour, checked each function against the model, reran every result, and I answer for the whole. The thesis declares this in its AI assistance statement.
+Thesis: Use of AI assistance (submission front matter).</p>
+<p><strong>P3. How do you know the AI is telling the truth?</strong>
+We do not treat the AI as a source of truth. Three rules applied:
+- Every legal quotation was checked against a primary source (EUR-Lex for the Regulation, the Helsedirektoratet privacy notice for the Norwegian log), not against the AI's memory.
+- Every number in the thesis is regenerated by code. If the code and the text disagree, the code is right, and the text is fixed. The code review found stale numbers and fixed them.
+- Every claim that rests on a single source, or a preprint, is labelled as such in the bibliography.
+<em>Limit: a check against a source is only as good as the source. Where a source is a preprint, or the authority has not answered, the thesis says so.</em></p>
+<p><strong>P4. What is hallucination, and how did you guard against it?</strong>
+A hallucination is a confident output that is not supported by any source. In this project, the risk was a made-up citation or a made-up legal reading. The guard was verification at source: each reference was checked, and the bibliography flags entries whose full source was not retrieved directly. Where I could not verify, I wrote it as unverified, not as fact.</p>
+<p><strong>P5. What is drift? Did it happen here?</strong>
+Drift is when documents or code slowly stop matching each other. It happened. The code review found a README with a wrong reference value, tests cited in the thesis that were not in the repository, and a checker that exited with success on failure. Each was found by comparing artefacts, and each was fixed and recorded. The version register and the change trail exist to catch drift.</p>
+<p><strong>P6. What is the difference between accuracy, validity, and reliability?</strong>
+- Accuracy: the output matches the fact or the number. Example: 95 violations reproduce on rerun.
+- Validity: the measure or design captures what it claims to capture. Example: does "verifiable" mean readable, or accountable? That is a validity question, and the thesis argues it openly.
+- Reliability: the result repeats under the same conditions. Example: a fixed seed, byte-identical reruns.
+Thesis: Ch. 3.7.</p>
+<p><strong>P7. Concepts of truth: what kind of truth is a proof?</strong>
+A proof is true relative to its assumptions. Propositions 1 to 3 are true given the stated model and the stated reading. They say nothing about whether the reading is the law. That is why Proposition 4 is argued from a stated premise, and why the thesis labels the interpretive steps as interpretive.</p>
+<p><strong>P8. Is a model a description of reality, or a tool?</strong>
+Both, and the thesis is explicit about which claim is which. The model describes what follows from the rules as written and the stated reading. It is a tool for showing where the rules conflict. It is not a claim about how hospitals behave.</p>
+<p><strong>P9. Correspondence, coherence, pragmatism: which one is your standard?</strong>
+Correspondence for the legal text: the quotations match the source. Coherence for the model: the propositions follow from the definitions and the checks agree. Pragmatism for the design: the mechanism does what the model says, and the code shows it. I would call the thesis mainly coherent and checked, not correspondent in every legal point. The unresolved legal points are the honest gap.</p>
+<p><strong>P10. How do you make sure the work is defensible as research?</strong>
+Five habits: state the assumptions before the results; separate proofs from arguments; reproduce every number from code; list the limits before the examiner does; send the interpretive questions to the authorities. The red-team review simulated seven critics, and each attack and its answer is recorded.
+Thesis: Ch. 3, RED_TEAM.md.</p>
+<p><strong>P11. Why did you use AI at all, if it can be wrong?</strong>
+Because the work is large and checking is cheap when the sources are primary. The AI sped up reading, drafting, and code. The checks against sources, the reruns, and the reviews are what make the output defensible. The thesis says where AI was used, and which parts are the author's decisions.</p>
+<p><strong>P12. Who is responsible for a wrong claim in the thesis?</strong>
+I am. The declaration says the author is answerable for the whole. If the panel finds an error, the right answer is: which claim, what the source says, and the fix.</p>
+<p><strong>P13. What would make you change your mind about the thesis?</strong>
+A regulator rejecting Reading II, or a real log showing that the integrity check fails. The thesis names those two failure points.</p>
+<p><strong>P14. What is the falsifiable part of your claim?</strong>
+The integrity check on the log and the commitment. If the log is broken or the commitment fails, the record stops being verifiable under Reading II. The tamper tests check this, and all three are detected.</p>
+<p><strong>P15. What is your research method, in one sentence?</strong>
+Design Science Research: build a formal model and a mechanism, check them in code and proof, state the limits, and send the legal questions to the authorities.</p>
+<hr />
+<h2 class="qa-sec">Q. Cryptography, in plain words (for Joel)</h2>
+<p><strong>Q1. What is the envelope encryption, step by step?</strong>
+Each payload gets its own random 256-bit data key. The payload is encrypted with that key using AES-256-GCM. The data key is wrapped (encrypted) with a second key. To erase, destroy the data key. The ciphertext without the key is unreadable.
+Thesis: crypto_envelope.py; B4.1.</p>
+<p><strong>Q2. Why AES-256-GCM?</strong>
+It is an authenticated encryption scheme: it both hides the payload and detects tampering. It is a standard, widely reviewed scheme. I used it, I did not invent it.</p>
+<p><strong>Q3. What is the nonce, and what goes wrong if it repeats?</strong>
+A nonce is a number used once per encryption. With GCM, reusing a nonce under the same key is a serious failure: it can leak information and break authentication. Each encryption in the code uses a fresh random nonce.
+<em>Limit: the code is a demonstration, not a production key-management system.</em></p>
+<p><strong>Q4. What is the associated data, and why bind the record ID?</strong>
+Associated data is information that is authenticated but not encrypted. The code binds the record ID to the ciphertext. So a ciphertext cannot be moved to another record without detection.</p>
+<p><strong>Q5. What is a commitment, and why salt it?</strong>
+A commitment is a hash-based seal over the payload. It is hiding (it does not reveal the payload) and binding (it cannot be opened to a different payload). The salt is random data added before hashing, so that a guessable payload cannot be matched by brute force.
+Thesis: B4.2.</p>
+<p><strong>Q6. Is your commitment really hiding? Where do salts come from?</strong>
+Hiding relies on the salt being secret and random and on the hash being one-way. Salts come from a cryptographic random source, one per record. If the salt is destroyed with the payload, the commitment stays but reveals nothing.
+<em>Limit: a commitment over a low-entropy payload with a known salt can still be attacked. That is why the salt is destroyed on erasure.</em></p>
+<p><strong>Q7. What is a Merkle tree, and what does an inclusion proof show?</strong>
+A Merkle tree hashes entries pairwise up to a single root. An inclusion proof shows that an entry is under a given root, using about log2(n) hashes. It shows membership, not the content, and it does not show that the whole log was not rewritten.
+Thesis: B4.3.</p>
+<p><strong>Q8. Why is a Merkle log not enough to stop a rewrite?</strong>
+Because the root must be published outside the operator's control. Without a published root, the operator can build a new tree that is internally consistent. Consistency proofs between published roots would detect this. The thesis specifies that and does not build it.
+Thesis: Ch. 5.7, Ch. 6.1.</p>
+<p><strong>Q9. What is the difference between a consistency proof and an inclusion proof?</strong>
+An inclusion proof: this entry is in the log under this root. A consistency proof: the log under the newer root extends the log under the older root, with no rewrite. Both are needed to detect rewriting.</p>
+<p><strong>Q10. Why is this not the same as a blockchain?</strong>
+A blockchain keeps every entry forever by design and replicates it. Our log holds no personal payload and no key material. The log stores accessor fields, commitments, and invalidation entries. Nothing in it needs deleting.</p>
+<p><strong>Q11. Why not redactable signatures or chameleon hashes?</strong>
+They let an editor change a record while keeping a valid signature. That weakens the binding: someone holding the trapdoor can rewrite history. The thesis keeps the log append-only and keeps erasable content out of it entirely.
+Thesis: §2.4, Table 2.1.</p>
+<p><strong>Q12. What is key destruction, and can you prove it?</strong>
+Key destruction means the key material is overwritten or removed. You cannot prove a key was destroyed by looking at software, because copies may exist in memory, swap, or backups. The thesis states this as attested, not proved, and recommends a hardware security module for key custody.
+Thesis: §4.9, B4.7.</p>
+<p><strong>Q13. What about backups? Does a backup keep the key?</strong>
+That is the hard case. A backup that contains a wrapped data key, but not the wrapping key, is unreadable. A backup that contains the wrapping key may still open the payload. The design requires that wrapping keys are not copied into backups, or are destroyed on the same trigger. This is an operational requirement, not a proved one.
+Thesis: B4.7.</p>
+<p><strong>Q14. What is an HSM, and what does it give you?</strong>
+A hardware security module holds keys in a tamper-resistant device and can be configured to refuse export and to log destruction events. It gives strong custody assurance. It does not, alone, give a proof that a key was destroyed.</p>
+<p><strong>Q15. What is crypto-shredding, and how is your design different?</strong>
+Crypto-shredding deletes a per-subject key so the data becomes unreadable. Our design uses that idea for the payload. The difference: we add the audit log that survives the erasure, the invalidation entry with its legal ground, and a formal model that decides when the rules can be met.
+Thesis: §2.4, B6.2.</p>
+<p><strong>Q16. Is the design post-quantum?</strong>
+Partly, and the thesis says where. Deleting the ciphertext, not just the key, removes the exposure a retained ciphertext would carry to future cryptanalysis, quantum capability included. The thesis also cites quantum encryption with certified deletion (Broadbent and Islam, 2020) and a classical proof-of-secure-erasure line (Bursuc et al., 2024). Those are the boundary where a deletion could be proven rather than attested.
+<em>Limit: the thesis does not analyse quantum attacks on the chosen primitives. Do not claim more.</em> Thesis: Ch. 4 (ciphertext step), Ch. 2 (third strand), Ch. 6.3, Ch. 7.5.</p>
+<p><strong>Q17. What is your threat model?</strong>
+The adversary is an operator who wants to keep erased data or rewrite the log. The mechanism protects against reading the payload after destruction, and it detects divergence between a record and its log. It does not protect against a fully rewritten log, without published roots, and it does not protect against copies made before destruction.</p>
+<p><strong>Q18. What does a zero-knowledge proof add, and why is it not used?</strong>
+A zero-knowledge proof can show a statement is true without revealing the underlying data. It would be useful for proving completeness of invalidation. The thesis found it unnecessary for the core mechanism and places it in future work.
+Thesis: §3.2, §7.5.</p>
+<p><strong>Q19. What is an accumulator, and why is it only specified?</strong>
+A dynamic accumulator represents a set compactly and supports proofs of membership and revocation. The thesis names it for the revocation step and does not build it. It needs a trusted manager, and building it would be a separate project.
+Thesis: Ch. 2.4, Ch. 6.1.</p>
+<p><strong>Q20. What is the failure mode you are most worried about?</strong>
+Someone keeping a copy of the key, or an operator rewriting the log without published roots. Both are named as limits, and both are addressed in the operational requirements.</p>
+<hr />
+<h2 class="qa-sec">R. Rival designs and the DSR, deeper (for the panel)</h2>
+<p><strong>R1. Explain each rival in one sentence, then say why it fails.</strong>
+- Do nothing, rely on Article 17(3)(b): the exemption covers only what is necessary, and Article 68(12) has none.
+- Anonymise: accountability needs identifiable logs.
+- Pseudonymise: still personal data (Recital 26).
+- Delete the entry and log the deletion: breaks the floor, because there is no commitment to show what was deleted. We concede it is close for cross-border records.
+- Keep recoverable copies (DePaul): the ceiling forbids keyed copies.
+- Move the logs at permit closure: meets the ceiling, not the right (Proposition 4).
+Thesis: §4.10.</p>
+<p><strong>R2. Why not just use KONFIDO's blockchain?</strong>
+Because it treats immutability as a feature, and our problem is that immutability conflicts with erasure. It also depends on trusted hardware. Our design is software only and keeps personal data off the log.</p>
+<p><strong>R3. Why not ZK-EHR, which is a more recent paper?</strong>
+ZK-EHR checks access without revealing identity, across institutions. That addresses access control. It does not address the retention conflict, which is the question here.</p>
+<p><strong>R4. Is your work just a new framing of known ideas?</strong>
+Partly, and the thesis says so. The primitives are standard. The contribution is the formal characterisation of the three-rule conflict and the reading of verifiability that decides it. Proposition 1 rules out a class of designs, so the framing has consequences.</p>
+<p><strong>R5. What does a DSR evaluation prove, and what does it not?</strong>
+It shows the artefact works against the stated objectives, in the stated environment, on the stated instances. It does not show that anyone uses it, that it is cheap, or that it is accepted by authorities.
+Thesis: §3.7, §6.6.</p>
+<p><strong>R6. What is the artefact in DSR terms?</strong>
+The TRF model, the two readings, the propositions, the mechanism specification, and the executable checker. These are the constructs, the model, and the instantiation. The thesis claims two of Hevner's four levels.</p>
+<p><strong>R7. Why was the research question built this way?</strong>
+It asks how the three rules can be reconciled, which is a design question, not a yes-or-no question. The sub-questions ask where the conflict is, whether a mechanism satisfies all three, and how it fits Norway.
+Thesis: §1.3.</p>
+<p><strong>R8. Why is the literature review a narrative review, not systematic?</strong>
+Because the question is about a gap in design, not about a population of trials. A systematic sweep would have been the wrong tool. The thesis states the review's type, its search rounds, and offers a prospective Boolean protocol for a systematic test.
+Thesis: Ch. 2.1, Appendix B.</p>
+<p><strong>R9. Which literature is strongest, and which is weakest?</strong>
+Strongest: the legal texts and the cryptographic primitives (NIST, Certificate Transparency). Weakest: the preprints and industry sources, which the thesis uses only to show where the work sits.
+Thesis: Table 2.1.</p>
+<p><strong>R10. Why cite Feng et al. (2023)?</strong>
+They show that legal compliance can be checked by satisfiability with temporal logic. That is the method family we belong to. Our contribution is the specific conflict and the verifiability parameter.</p>
+<hr />
+<h2 class="qa-sec">S. More general defence questions</h2>
+<p><strong>S1. What is the one result you want the panel to remember?</strong>
+The conflict depends on one reading of "verifiable". Under the readable reading, 95 violations on 200 synthetic records. Under the accountable reading, 0.</p>
+<p><strong>S2. What is the practical use of this?</strong>
+A design choice for the implementing acts and for Norway's access bodies. It tells them which records need invalidation, when, and what the auditor can still check afterwards.</p>
+<p><strong>S3. Who would use it?</strong>
+Operators of National Contact Points, operators of Secure Processing Environments, Helsedataservice, and the authorities who write the implementing acts. The thesis does not claim adoption.</p>
+<p><strong>S4. What does it cost?</strong>
+Per-record key management. The thesis argues this is bounded and auditable but does not quantify it.
+Thesis: §3.7, fifth limitation.</p>
+<p><strong>S5. Why should the examiners believe the numbers?</strong>
+The numbers reproduce from code with a fixed seed. Two review passes and a red-team review checked the code and the text. The code is public.</p>
+<p><strong>S6. What if the authority rejects your reading?</strong>
+Then the mechanism does not satisfy the rules as the authority reads them, and the thesis says so. The model shows which assumption each result depends on, so the disagreement is specific, not general.</p>
+<p><strong>S7. What is the difference between your claim and your evidence?</strong>
+The claim is that the design is feasible in the model and checkable in code. The evidence is proofs, executable checks on 200 synthetic records, and the Z3 check. The evidence does not show legal acceptance or deployment.</p>
+<p><strong>S8. How would you test this in the real world?</strong>
+Run the mechanism in a sandbox at one National Contact Point or one Secure Processing Environment, with the authority's agreement, and measure the key-management cost and the audit outcomes.
+Thesis: §7.5.</p>
+<p><strong>S9. Is there any risk to patients in your design?</strong>
+The residue remains pseudonymised personal data, and the design keeps accessor fields. The thesis states this residue and its risk as a limit, not as a solved problem.</p>
+<p><strong>S10. Why do you say "tri-lateral"?</strong>
+Because three obligations act on the same record: the floor, the erasure right, and the ceiling. "Tri-lateral" names those three.</p>
+<hr />
+<p><em>Pages refer to the thesis and the code repository. Full derivations are in the viva book, Part B.</em></p></div></body></html>
